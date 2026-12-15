@@ -1,5 +1,4 @@
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router'
-import { isSupabaseConfigured } from './lib/supabase'
 import { AuthPage, ForgotPasswordPage, UpdatePasswordPage } from './auth/AuthPage'
 import { OwnerInvitePage } from './auth/OwnerInvitePage'
 import { RequireAuth, RoleHome } from './auth/RoleGate'
@@ -63,10 +62,6 @@ function LandingPage() {
           <span className="nav-label">RELOCATION ASSESSMENT</span>
         </nav>
         <div className="landing-actions">
-          <div className="connection-state">
-          <span className={isSupabaseConfigured ? 'status-dot is-connected' : 'status-dot'} />
-          <span>{isSupabaseConfigured ? 'SYSTEM CONNECTED' : 'LOCAL PREVIEW'}</span>
-          </div>
           <Link className="header-signin" to="/login">Sign in <span aria-hidden="true">↗</span></Link>
         </div>
       </header>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import type { ApplicationStatus } from './applicationTypes'
 import { getApplicationPayment, simulateAssessmentPayment, type PaymentSimulation } from './paymentApi'
+import { LoadError } from '../ui/LoadError'
 
 export function PaymentPanel({ applicationId, status, onPaid }: {
   applicationId: string
@@ -12,16 +13,24 @@ export function PaymentPanel({ applicationId, status, onPaid }: {
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [loadFailed, setLoadFailed] = useState(false)
+  const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
     let active = true
+    setLoading(true)
+    setLoadFailed(false)
+    setError('')
     void getApplicationPayment(applicationId).then((record) => {
       if (active) setPayment(record)
-    }).catch((cause: unknown) => {
-      if (active) setError(cause instanceof Error ? cause.message : 'Payment status could not be loaded.')
+    }).catch(() => {
+      if (active) {
+        setPayment(null)
+        setLoadFailed(true)
+      }
     }).finally(() => { if (active) setLoading(false) })
     return () => { active = false }
-  }, [applicationId])
+  }, [applicationId, retryCount])
 
   async function pay() {
     setBusy(true)
@@ -30,8 +39,15 @@ export function PaymentPanel({ applicationId, status, onPaid }: {
       const recorded = await simulateAssessmentPayment(applicationId)
       setPayment(recorded)
       onPaid(recorded)
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'The simulated payment could not be recorded.')
+    } catch {
+      setLoadFailed(true)
+      setError('Payment could not be confirmed. Check the current status before trying again.')
+      try {
+        setPayment(await getApplicationPayment(applicationId))
+        setLoadFailed(false)
+      } catch {
+        setPayment(null)
+      }
     } finally {
       setBusy(false)
     }
@@ -44,7 +60,7 @@ export function PaymentPanel({ applicationId, status, onPaid }: {
       <p>This records a simulated payment and submits your application for assessment. No payment provider is contacted.</p>
     </div>
     <div className="payment-panel-action">
-      {loading ? <span className="dashboard-state">Loading payment status…</span> : payment ? (
+      {loading ? <span className="dashboard-state" role="status">Loading payment status…</span> : loadFailed ? <LoadError message="Payment status could not be checked. No payment action is available until it can be confirmed." onRetry={() => setRetryCount((count) => count + 1)} /> : payment ? (
         <div className="payment-confirmation" role="status"><span className="payment-check">✓</span><strong>SIMULATED PAYMENT RECORDED</strong><span>PKR {payment.amount_pkr.toLocaleString()} · {new Date(payment.paid_at).toLocaleDateString()}</span><Link to="/customer">View applications ↗</Link></div>
       ) : status === 'draft' ? (
         <button type="button" className="primary-button payment-button" onClick={() => void pay()} disabled={busy}>{busy ? 'Recording…' : 'Confirm simulated payment · PKR 5,000'}<span aria-hidden="true">↗</span></button>

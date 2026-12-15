@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { WorkspaceHeader } from '../auth/OwnerInvitePage'
+import { LoadError } from '../ui/LoadError'
 import {
   activateRubric,
   addCriterion,
@@ -29,10 +30,12 @@ export function RubricManagementPage() {
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [loadFailed, setLoadFailed] = useState(false)
   const [message, setMessage] = useState('')
 
   const refresh = useCallback(async () => {
     setLoading(true)
+    setLoadFailed(false)
     setError('')
     try {
       const workspace = await getRubricWorkspace()
@@ -42,7 +45,12 @@ export function RubricManagementPage() {
       setCriteria(workspace.criteria)
       setThresholds(workspace.thresholds)
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Rubric configuration could not be loaded.')
+      setVersions([])
+      setActive(null)
+      setDraft(null)
+      setCriteria([])
+      setThresholds([])
+      setLoadFailed(true)
     } finally {
       setLoading(false)
     }
@@ -121,11 +129,11 @@ export function RubricManagementPage() {
       </div>
       <p className="rubric-intro">Score each active criterion from 0 to 10. The weighted average stays on a 0–10 scale. Active weights must total 100%. Outcome labels and minimum scores are configured here.</p>
 
-      {!loading && !active && !draft && <div className="rubric-notice"><strong>No active scoring rubric.</strong><span>Configure and activate a rubric before customers can submit a paid assessment.</span></div>}
-      {versions.length > 1 && <p className="rubric-history">Saved versions: {versions.map((item) => `v${item.version_number} ${item.status}`).join(' · ')}</p>}
+      {!loading && !loadFailed && !active && !draft && <div className="rubric-notice"><strong>No active scoring rubric.</strong><span>Configure and activate a rubric before customers can submit a paid assessment.</span></div>}
+      {!loadFailed && versions.length > 1 && <p className="rubric-history">Saved versions: {versions.map((item) => `v${item.version_number} ${item.status}`).join(' · ')}</p>}
       {error && <p className="form-message is-error" role="alert">{error}</p>}
       {message && <p className="form-message" role="status">{message}</p>}
-      {loading ? <p className="dashboard-state">Loading rubric…</p> : !draft ? (
+      {loading ? <p className="dashboard-state">Loading rubric…</p> : loadFailed ? <LoadError message="Scoring configuration could not be loaded." onRetry={() => void refresh()} /> : !draft ? (
         <>
           {active && <div className="active-rubric-summary">
             <div className="rubric-section-heading"><div><span>01</span><h2>Active criteria</h2></div><strong className="weight-total is-valid">ACTIVE WEIGHTS · {activeWeight.toFixed(2)}%</strong></div>

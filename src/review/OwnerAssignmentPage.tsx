@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { WorkspaceHeader } from '../auth/OwnerInvitePage'
+import { LoadError } from '../ui/LoadError'
 import { assignApplication, listOwnerAssignmentCases, listReviewers, type ReviewerAccount } from './reviewApi'
 
 export function OwnerAssignmentPage() {
@@ -12,10 +13,12 @@ export function OwnerAssignmentPage() {
   const [loading, setLoading] = useState(true)
   const [busyId, setBusyId] = useState('')
   const [error, setError] = useState('')
+  const [loadFailed, setLoadFailed] = useState(false)
   const [notice, setNotice] = useState('')
 
   const refresh = useCallback(async () => {
     setLoading(true)
+    setLoadFailed(false)
     setError('')
     try {
       const [rows, reviewerRows] = await Promise.all([listOwnerAssignmentCases(), listReviewers()])
@@ -23,7 +26,9 @@ export function OwnerAssignmentPage() {
       setReviewers(reviewerRows)
       setSelection(Object.fromEntries(rows.map((application) => [application.id, application.assignedReviewerId ?? ''])))
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Assignments could not be loaded.')
+      setApplications([])
+      setReviewers([])
+      setLoadFailed(true)
     } finally {
       setLoading(false)
     }
@@ -57,9 +62,9 @@ export function OwnerAssignmentPage() {
       <p className="hero-description">The reviewer queue is shared. Reviewers may claim unassigned applications, and you can assign or reassign an application here.</p>
       {error && <p className="form-message is-error" role="alert">{error}</p>}
       {notice && <p className="form-message" role="status">{notice}</p>}
-      {reviewers.length === 0 && !loading && <p className="review-source-note">No reviewers are available. <Link to="/owner/users">Invite a reviewer</Link> before assigning applications.</p>}
-      <div className="application-list-heading"><span>ASSESSMENTS NEEDING REVIEW</span><span>{String(applications.length).padStart(2, '0')} TOTAL</span></div>
-      {loading ? <p className="dashboard-state">Loading assignments…</p> : applications.length === 0 ? <p className="dashboard-state">No submitted or in-progress applications need assignment.</p> : <div className="owner-assignment-list">
+      {!loading && !loadFailed && reviewers.length === 0 && <p className="review-source-note">No reviewers are available. <Link to="/owner/users">Invite a reviewer</Link> before assigning applications.</p>}
+      {!loading && !loadFailed && <div className="application-list-heading"><span>ASSESSMENTS NEEDING REVIEW</span><span>{String(applications.length).padStart(2, '0')} TOTAL</span></div>}
+      {loading ? <p className="dashboard-state">Loading assignments…</p> : loadFailed ? <LoadError message="Assignments could not be loaded." onRetry={() => void refresh()} /> : applications.length === 0 ? <p className="dashboard-state">No submitted or in-progress applications need assignment.</p> : <div className="owner-assignment-list">
         {applications.map((application) => <article className="owner-assignment-row" key={application.id}>
           <div className="review-queue-main">
             <strong>Relocation assessment</strong>

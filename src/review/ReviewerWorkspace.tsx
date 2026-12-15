@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { WorkspaceHeader } from '../auth/OwnerInvitePage'
 import { ApplicationDocumentsPanel } from '../applications/ApplicationDocumentsPanel'
+import { LoadError } from '../ui/LoadError'
 import {
   getReviewerCase,
   claimApplication,
@@ -28,15 +29,18 @@ function ReviewerQueuePage() {
   const [countryFilter, setCountryFilter] = useState('')
   const [dateOrder, setDateOrder] = useState<'newest' | 'oldest'>('newest')
   const [error, setError] = useState('')
+  const [loadFailed, setLoadFailed] = useState(false)
 
   const refresh = useCallback(async () => {
     if (!profile) return
     setLoading(true)
+    setLoadFailed(false)
     setError('')
     try {
       setApplications(await listReviewerCases(profile.id))
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'The assessment queue could not be loaded.')
+      setApplications([])
+      setLoadFailed(true)
     } finally {
       setLoading(false)
     }
@@ -73,7 +77,7 @@ function ReviewerQueuePage() {
       <h1 className="workspace-title">Evidence first.<br /><em>Review clearly.</em></h1>
       <p className="hero-description">Claim an unassigned application or continue an assessment already assigned to you.</p>
       {error && <p className="form-message is-error" role="alert">{error}</p>}
-      {loading ? <p className="dashboard-state" role="status">Loading assessment queue…</p> : <>
+      {loading ? <p className="dashboard-state" role="status">Loading assessment queue…</p> : loadFailed ? <LoadError message="The assessment queue could not be loaded." onRetry={() => void refresh()} /> : <>
         <div className="queue-controls">
           <label>Status<select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option value="all">All active</option><option value="submitted">Unclaimed</option><option value="in_review">In review</option><option value="info_requested">Information requested</option></select></label>
           <label>Current country<input value={countryFilter} onChange={(event) => setCountryFilter(event.target.value)} placeholder="Filter by country" /></label>
@@ -120,9 +124,12 @@ function ReviewerAssessmentPage({ applicationId }: { applicationId: string }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [loadFailed, setLoadFailed] = useState(false)
+  const [retryCount, setRetryCount] = useState(0)
 
   const refresh = useCallback(async () => {
     setLoading(true)
+    setLoadFailed(false)
     setError('')
     try {
       const loaded = await getReviewerCase(applicationId)
@@ -135,11 +142,12 @@ function ReviewerAssessmentPage({ applicationId }: { applicationId: string }) {
       setOverrideReason(loaded.assessment?.override_reason ?? '')
       setOverrideScore(loaded.assessment?.override_reason ? String(loaded.assessment?.final_score ?? '') : '')
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'The assessment could not be opened.')
+      setReviewCase(null)
+      setLoadFailed(true)
     } finally {
       setLoading(false)
     }
-  }, [applicationId])
+  }, [applicationId, retryCount])
 
   useEffect(() => { void refresh() }, [refresh])
 
@@ -219,7 +227,7 @@ function ReviewerAssessmentPage({ applicationId }: { applicationId: string }) {
   }
 
   if (loading) return <main className="workspace-page page-grid"><WorkspaceHeader name={profile?.display_name || profile?.email || 'Reviewer'} onSignOut={signOut} /><p className="dashboard-state">Loading assessment…</p></main>
-  if (!reviewCase) return <main className="workspace-page page-grid"><WorkspaceHeader name={profile?.display_name || profile?.email || 'Reviewer'} onSignOut={signOut} /><section className="review-workspace"><p className="route-error" role="alert">{error || 'Assessment not available.'}<br /><Link to="/reviewer">Return to queue</Link></p></section></main>
+  if (!reviewCase) return <main className="workspace-page page-grid"><WorkspaceHeader name={profile?.display_name || profile?.email || 'Reviewer'} onSignOut={signOut} /><section className="review-workspace">{loadFailed ? <LoadError message="Assessment details could not be loaded." onRetry={() => setRetryCount((count) => count + 1)} /> : <p className="route-error">Assessment is unavailable.</p>}<Link to="/reviewer">Return to queue</Link></section></main>
 
   const isReviewable = reviewCase.application.status === 'in_review'
   return <main className="workspace-page page-grid">

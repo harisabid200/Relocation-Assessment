@@ -15,6 +15,7 @@ type AuthContextValue = {
   session: Session | null
   profile: UserProfile | null
   loading: boolean
+  authLoadFailed: boolean
   signOut: () => Promise<void>
   refreshProfile: () => Promise<void>
 }
@@ -25,6 +26,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const [loading, setLoading] = useState(isSupabaseConfigured)
+  const [authLoadFailed, setAuthLoadFailed] = useState(false)
 
   useEffect(() => {
     const client = supabase
@@ -39,20 +41,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .single()
       if (!active) return
       setProfile(error ? null : (data as UserProfile))
+      setAuthLoadFailed(Boolean(error))
       setLoading(false)
     }
 
-    void client.auth.getSession().then(({ data }) => {
+    void client.auth.getSession().then(({ data, error }) => {
       if (!active) return
+      if (error) {
+        setAuthLoadFailed(true)
+        setLoading(false)
+        return
+      }
       setSession(data.session)
       if (data.session) void loadProfile(data.session.user.id)
-      else setLoading(false)
+      else {
+        setAuthLoadFailed(false)
+        setLoading(false)
+      }
+    }).catch(() => {
+      if (!active) return
+      setAuthLoadFailed(true)
+      setLoading(false)
     })
 
     const { data: authListener } = client.auth.onAuthStateChange((_event, nextSession) => {
       if (!active) return
       setSession(nextSession)
       setProfile(null)
+      setAuthLoadFailed(false)
       if (nextSession) {
         setLoading(true)
         queueMicrotask(() => void loadProfile(nextSession.user.id))
@@ -70,20 +86,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session,
     profile,
     loading,
+    authLoadFailed,
     signOut: async () => {
       if (!supabase) return
       await supabase.auth.signOut()
     },
     refreshProfile: async () => {
-      if (!supabase || !session) return
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('id,email,display_name,role')
-        .eq('id', session.user.id)
-        .single()
-      if (!error) setProfile(data as UserProfile)
+      if (!supabase) return
+      setLoading(true)
+      setAuthLoadFailed(false)
+      try {
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession()
+        if (sessionError) throw sessionError
+        setSession(sessionData.session)
+        if (!sessionData.session) {
+          setProfile(null)
+          return
+        }
+        const { data, error } = await supabase
+          .from('profiles')
+          .select('id,email,display_name,role')
+          .eq('id', sessionData.session.user.id)
+          .single()
+        if (error) {
+          setProfile(null)
+          setAuthLoadFailed(true)
+        } else {
+          setProfile(data as UserProfile)
+        }
+      } catch {
+        setProfile(null)
+        setAuthLoadFailed(true)
+      } finally {
+        setLoading(false)
+      }
     },
-  }), [session, profile, loading])
+  }), [session, profile, loading, authLoadFailed])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

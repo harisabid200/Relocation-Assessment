@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ApplicationProfile } from './applicationTypes'
+import { LoadError } from '../ui/LoadError'
 import {
   deleteApplicationDocument,
   getDocumentUrl,
@@ -30,6 +31,7 @@ export function ApplicationDocumentsPanel({ applicationId, userId, profile, edit
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  const [loadFailed, setLoadFailed] = useState(false)
 
   const checklist = useMemo(() => {
     const types: EvidenceType[] = ['identity']
@@ -46,10 +48,12 @@ export function ApplicationDocumentsPanel({ applicationId, userId, profile, edit
 
   async function refresh() {
     setLoading(true)
+    setLoadFailed(false)
     try {
       setDocuments(await listApplicationDocuments(applicationId))
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Documents could not be loaded.')
+      setDocuments([])
+      setLoadFailed(true)
     } finally {
       setLoading(false)
     }
@@ -102,6 +106,9 @@ export function ApplicationDocumentsPanel({ applicationId, userId, profile, edit
   return <section className="documents-panel">
     <div className="form-section-label"><span>05 / SUPPORTING EVIDENCE</span><span>Only upload evidence relevant to this application.</span></div>
     <p className="documents-intro">Suggested evidence categories are based on the details in your profile. An assessor may request other information later. Files are private, limited to PDF/JPG/PNG and 10 MB each. Uploads are marked unscanned; AI document analysis stays unavailable until a scanner is configured.</p>
+    {error && <p className="form-message is-error" role="alert">{error}</p>}
+    {message && <p className="form-message" role="status">{message}</p>}
+    {loading ? <p className="dashboard-state" role="status">Loading evidence…</p> : loadFailed ? <LoadError message="Evidence could not be loaded. Uploads are paused until the current files can be checked." onRetry={() => void refresh()} /> : <>
     <div className="evidence-checklist">
       {checklist.map((type) => <div className="evidence-check-row" key={type}>
         <span>{typeNames[type]}</span>
@@ -113,23 +120,22 @@ export function ApplicationDocumentsPanel({ applicationId, userId, profile, edit
         <select value={category} onChange={(event) => setCategory(event.target.value as EvidenceType)}>{checklist.map((type) => <option key={type} value={type}>{typeNames[type]}</option>)}</select>
       </label>
       <label className={busy ? 'upload-drop is-busy' : 'upload-drop'}>
-        <input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple disabled={busy} onChange={(event) => { void upload(event.target.files); event.target.value = '' }} />
+        <input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple disabled={busy || loading || loadFailed} onChange={(event) => { void upload(event.target.files); event.target.value = '' }} />
         <span className="upload-icon" aria-hidden="true">↑</span>
         <strong>{busy ? 'Uploading evidence…' : 'Choose relevant files'}</strong>
         <small>PDF, JPG, or PNG · up to 10 MB each</small>
       </label>
     </div>}
-    {error && <p className="form-message is-error" role="alert">{error}</p>}
-    {message && <p className="form-message" role="status">{message}</p>}
     <div className="uploaded-documents">
       <div className="application-list-heading"><span>UPLOADED FILES</span><span>{String(documents.length).padStart(2, '0')} TOTAL</span></div>
-      {loading ? <p className="dashboard-state">Loading evidence…</p> : documents.length === 0 ? <p className="dashboard-state">No evidence uploaded yet.</p> : documents.map((document) => <div className="document-row" key={document.id}>
+      {documents.length === 0 ? <p className="dashboard-state">No evidence uploaded yet.</p> : documents.map((document) => <div className="document-row" key={document.id}>
         <span className="document-file-icon" aria-hidden="true">{document.content_type === 'application/pdf' ? 'PDF' : 'IMG'}</span>
         <div className="document-name"><strong>{document.original_file_name}</strong><small>{typeNames[document.document_type]} · {formatSize(document.size_bytes)} · Not scanned</small></div>
         <button className="document-action" type="button" onClick={() => void openDocument(document)}>Open</button>
         {editable && <button className="document-action remove-action" type="button" onClick={() => void removeDocument(document)}>Remove</button>}
       </div>)}
     </div>
+    </>}
   </section>
 }
 

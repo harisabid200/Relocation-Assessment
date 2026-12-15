@@ -6,6 +6,7 @@ import { getCustomerApplication, saveCustomerApplicationProfile } from './applic
 import type { ApplicationProfile, CustomerApplication } from './applicationTypes'
 import { ApplicationDocumentsPanel } from './ApplicationDocumentsPanel'
 import { PaymentPanel } from './PaymentPanel'
+import { LoadError } from '../ui/LoadError'
 import { getAssessmentReport, listApplicationMessages, resubmitRequestedApplication, type ApplicationMessage, type Assessment } from '../review/reviewApi'
 
 const steps = ['Personal', 'Education & work', 'Family & languages', 'Budget & plans', 'Documents']
@@ -23,34 +24,39 @@ export function ApplicationProfileForm() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
     if (!profile) return
     let active = true
+    setLoading(true)
+    setError('')
     void (async () => {
       try {
         const record = await getCustomerApplication(applicationId, profile.id)
         if (!active) return
-        setApplication(record)
-        setForm(record.profile)
+        let requestedMessages: ApplicationMessage[] = []
+        let releasedReport: Assessment | null = null
         if (record.status === 'info_requested') {
-          const requestedMessages = await listApplicationMessages(record.id)
+          requestedMessages = await listApplicationMessages(record.id)
           if (!active) return
-          setMessages(requestedMessages)
         }
         if (record.status === 'completed') {
-          const releasedReport = await getAssessmentReport(record.id)
+          releasedReport = await getAssessmentReport(record.id)
           if (!active) return
-          setReport(releasedReport)
         }
-      } catch (cause) {
-        if (active) setError(cause instanceof Error ? cause.message : 'Application could not be opened.')
+        setApplication(record)
+        setForm(record.profile)
+        setMessages(requestedMessages)
+        setReport(releasedReport)
+      } catch {
+        if (active) setError('Application details could not be loaded.')
       } finally {
         if (active) setLoading(false)
       }
     })()
     return () => { active = false }
-  }, [applicationId, profile])
+  }, [applicationId, profile, retryCount])
 
   function update(group: keyof ApplicationProfile, key: string, value: string) {
     if (!form) return
@@ -104,7 +110,7 @@ export function ApplicationProfileForm() {
 
   if (loading) return <main className="page-grid"><p className="dashboard-state">Loading application…</p></main>
   if (!profile) return <main className="page-grid"><p className="route-error" role="alert">Your account profile could not be loaded.</p></main>
-  if (!application || !form) return <main className="page-grid"><p className="route-error" role="alert">{error || 'Application could not be opened.'}<br /><Link to="/customer">Return to applications</Link></p></main>
+  if (!application || !form) return <main className="page-grid"><LoadError message={error || 'Application details could not be loaded.'} onRetry={() => setRetryCount((count) => count + 1)} /><p><Link to="/customer">Return to applications</Link></p></main>
   if (application.status === 'completed') {
     if (!report) return <main className="workspace-page page-grid"><WorkspaceHeader name={profile.display_name || profile.email} onSignOut={signOut} /><p className="route-error" role="alert">{error || 'The released report could not be loaded.'}<br /><Link to="/customer">Return to applications</Link></p></main>
     return <AssessmentReportPage application={application} report={report} customerName={profile.display_name || profile.email} onSignOut={signOut} />

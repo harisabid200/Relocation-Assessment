@@ -11,6 +11,7 @@
 - [x] Supabase Auth Site URL points to the production domain; signup confirmation and password reset redirect URLs are allowlisted.
 - [x] Supabase migrations `202612150001` through `202612150006` are recorded on the production project.
 - [ ] Exercise signup, login, password reset, database-backed customer/reviewer/owner flows, and authorization with controlled test accounts.
+- [ ] Simulate API failures on each data-backed screen and confirm errors replace zero/empty states, retry works, and dependent actions stay unavailable until data loads.
 - [ ] Review the Vercel build output and resolve the reported JavaScript chunk size warning if required by the performance target.
 
 ## Requirements and scope

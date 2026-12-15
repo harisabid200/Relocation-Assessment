@@ -41,11 +41,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .wordmark-period { color: var(--blue); }
 .topnav { justify-self: center; display: flex; align-items: center; gap: 19px; font-size: 12px; color: #42454b; }
 .nav-divider { width: 1px; height: 14px; background: var(--line); }
-.nav-label, .connection-state, .eyebrow, .card-topline, .card-caption, .route-label, .route-stamp, .step-number, .footer > span { font-family: var(--mono); font-size: 9px; letter-spacing: .08em; }
+.nav-label, .eyebrow, .card-topline, .card-caption, .route-label, .route-stamp, .step-number, .footer > span { font-family: var(--mono); font-size: 9px; letter-spacing: .08em; }
 .nav-label { color: #878b92; font-size: 8px; }
-.connection-state { justify-self: end; display: flex; align-items: center; gap: 8px; color: #60646b; font-size: 8px; }
-.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #c68a1a; }
-.status-dot.is-connected { background: #168457; }
 .landing-actions { justify-self: end; display: flex; align-items: center; gap: 19px; }
 .header-signin, .back-link, .signout-button { font-family: var(--mono); font-size: 9px; letter-spacing: .02em; }
 .header-signin { color: var(--blue); display: flex; gap: 8px; align-items: center; }
@@ -140,6 +137,8 @@ h1 em { color: var(--blue); font-style: normal; }
 .workspace-meta { margin-top: 46px; padding-top: 15px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 90px 1fr; row-gap: 11px; color: #666b74; font-family: var(--mono); font-size: 9px; }
 .workspace-meta span:nth-child(odd) { color: var(--blue); }
 .route-loading, .route-error { max-width: 520px; margin: 18vh auto; padding: 25px; border-left: 3px solid var(--blue); background: #f5f7fc; font-size: 13px; line-height: 1.7; }
+.data-load-error { padding: 16px 18px; border-left: 3px solid var(--blue); background: #f5f7fc; font-size: 13px; line-height: 1.7; }
+.data-load-error p { margin: 0 0 12px; }
 .route-error { border-color: #c4473a; background: #fff2f0; }
 .owner-invite-form { max-width: 370px; margin-top: 30px; }
 .owner-action-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 24px; }
@@ -340,9 +339,7 @@ h1 em { color: var(--blue); font-style: normal; }
   .page-grid { width: min(100% - 36px, 560px); background-size: 25% 100%; }
   .topbar { height: 68px; grid-template-columns: 1fr auto; }
   .topnav { display: none; }
-  .connection-state { font-size: 7px; }
   .landing-actions { gap: 12px; }
-  .landing-actions .connection-state { display: none; }
   .header-signin { font-size: 8px; }
   .hero { grid-template-columns: 1fr; gap: 44px; padding: 58px 5% 62px; }
   h1 { font-size: clamp(57px, 15vw, 86px); }
