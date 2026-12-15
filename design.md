@@ -1,6 +1,6 @@
 # System Design
 
-**Status:** Inception draft updated with owner decisions: Supabase, React + TypeScript, global country scope, three distinct destination countries, dual AI/manual assessment, simulated payment of PKR 5,000, exact age in intake, Swiss white/deep-blue visual direction, DeepSeek prototype provider, and GitHub repository. AI data handling, deployment, and source operations remain open.
+**Status:** Inception design updated with owner decisions: Supabase, React + TypeScript, global country scope, three distinct destination countries, dual AI/manual assessment, simulated payment of PKR 5,000, exact age in intake, Swiss white/deep-blue visual direction, DeepSeek prototype provider, and GitHub repository. Malware-scanner deployment is deferred for this prototype; AI demos use the generated synthetic pack only, and arbitrary customer files remain excluded from AI until scanner and provider data handling are reviewed. Other AI data handling, deployment, and source operations remain open.
 
 ## 1. Product architecture
 
@@ -44,6 +44,10 @@ Adapt the reference data model to Supabase Auth and Postgres. Auth-managed ident
 - **ScoringCriterion:** rubric version, name, description, weight percentage, active state. Criterion score range is fixed at 0–10.
 - **ScoreThreshold:** rubric version, outcome label, minimum score from 0 to 10.
 - **Assessment:** `id`, application, reviewer, mode (`ai_assisted` or `manual`), computed/final score, criterion scores, evidence notes, override justification, three distinct destination countries, pathway details and rationales, rubric version, status, release timestamp.
+- **ReviewerAssignment:** application, reviewer, assigning owner, active state, assignment and end timestamps. A partial unique index permits one active assignment per application; claims serialize on the application row.
+- **ApplicationEvent:** application, actor, assignment/status action, before/after JSON state, event time.
+- **ApplicationMessage:** application, reviewer, information request, creation time. Customers can read requests on their own application; writes happen through an authorized function.
+- **AssessmentEvent:** application, actor, save/release event, before/after assessment snapshots, event time.
 - **AIReview/DraftReport:** application, requester, provider/model identifier, document findings, candidate pathways, source references, draft content, timestamps, review/discard state. Preserve the difference between extracted facts, AI inference, and human-confirmed facts.
 - **OfficialSource/PathwayEvidence:** country, pathway, official source URL, source type, retrieval/last-checked time, effective date if available, extracted requirement, supporting text/reference, and coverage/confidence state.
 - **AuditLog:** actor, entity, action, before/after values, timestamp.
@@ -54,17 +58,20 @@ Core profile, application, document, payment, and rubric schema migrations are p
 
 1. Customer creates a draft application and uploads evidence to private storage.
 2. Customer uses the simulated payment action at a fixed fee of PKR 5,000; no actual payment method is charged. The application records this as a simulation, not verified revenue; customer-facing flow is labeled as a demo simulation.
-3. Submitted applications enter the reviewer queue. The reviewer chooses AI-assisted or manual assessment.
+3. Submitted applications enter the shared reviewer queue. One reviewer claims an application, or a Business Owner assigns/reassigns it. The current implementation supports manual assessment; AI-assisted review is planned for the next unit.
 4. In AI mode, the provider adapter calls DeepSeek to check evidence and research pathways across all countries. Customer-facing recommendations use official government sources and carry references and uncertainty. Global scope is an intended search universe, not a claim that every country's current rules are indexed or covered.
 5. In manual mode, the reviewer enters rubric criterion scores, evidence notes, final score, three distinct destination countries, selected pathways, and rationales. Both modes produce an editable report draft.
 6. Reviewer validates evidence/findings and score, may override with a reason, and may ask the customer for more information.
 7. Reviewer approves and explicitly releases the final result. Only then does the application become `completed` and the report become customer-visible.
+
+The manual-review database functions enforce reviewer assignment, scoring completeness, unique criterion scores, three distinct destination countries, an override reason, information-request status changes, and release. Customer identity details are returned through a narrowly scoped function for the assigned reviewer or Business Owner rather than broad profile-table access.
 
 ## 6. Security and access design
 
 - Enable Supabase Row Level Security on customer, application, document metadata, payment, and report tables.
 - A customer may read/update only their own draft or info-requested application and may read only their own released report.
 - Reviewers may access only applications permitted by the approved assignment/queue policy; Business Owners have global operational read access and rubric/user-management permissions as specified.
+- The unclaimed queue uses a reviewer-only RPC that returns only application ID, creation date, and current country. Full application rows, contact details, and document links require an active reviewer assignment; owner assignment remains available through the owner role.
 - Never expose service-role credentials in the browser. Use trusted functions for privileged operations, simulated-payment status changes, AI calls, report release, and audit writes.
 - Store documents in a private bucket and issue short-lived authorized links; never use publicly listable document URLs.
 - Record audit events for scoring, overrides, status changes, rubric activation, account changes, and release.

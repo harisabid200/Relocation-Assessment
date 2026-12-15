@@ -8,6 +8,8 @@ import { useAuth } from './auth/AuthContext'
 import { CustomerDashboard } from './applications/CustomerDashboard'
 import { ApplicationProfileForm } from './applications/ApplicationProfileForm'
 import { RubricManagementPage } from './scoring/RubricManagementPage'
+import { ReviewerWorkspace } from './review/ReviewerWorkspace'
+import { OwnerAssignmentPage } from './review/OwnerAssignmentPage'
 
 function App() {
   return (
@@ -26,12 +28,14 @@ function App() {
           <Route path="/customer/applications/:applicationId" element={<ApplicationProfileForm />} />
         </Route>
         <Route element={<RequireAuth roles={['reviewer']} />}>
-          <Route path="/reviewer" element={<WorkspacePage />} />
+          <Route path="/reviewer" element={<ReviewerWorkspace />} />
+          <Route path="/reviewer/applications/:applicationId" element={<ReviewerWorkspace />} />
         </Route>
         <Route element={<RequireAuth roles={['business_owner']} />}>
           <Route path="/owner" element={<WorkspacePage />} />
           <Route path="/owner/users" element={<OwnerInvitePage />} />
           <Route path="/owner/rubric" element={<RubricManagementPage />} />
+          <Route path="/owner/assignments" element={<OwnerAssignmentPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

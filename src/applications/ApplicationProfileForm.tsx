@@ -6,6 +6,7 @@ import { getCustomerApplication, saveCustomerApplicationProfile } from './applic
 import type { ApplicationProfile, CustomerApplication } from './applicationTypes'
 import { ApplicationDocumentsPanel } from './ApplicationDocumentsPanel'
 import { PaymentPanel } from './PaymentPanel'
+import { getAssessmentReport, listApplicationMessages, resubmitRequestedApplication, type ApplicationMessage, type Assessment } from '../review/reviewApi'
 
 const steps = ['Personal', 'Education & work', 'Family & languages', 'Budget & plans', 'Documents']
 
@@ -14,6 +15,8 @@ export function ApplicationProfileForm() {
   const { profile, signOut } = useAuth()
   const navigate = useNavigate()
   const [application, setApplication] = useState<CustomerApplication | null>(null)
+  const [messages, setMessages] = useState<ApplicationMessage[]>([])
+  const [report, setReport] = useState<Assessment | null>(null)
   const [form, setForm] = useState<ApplicationProfile | null>(null)
   const [step, setStep] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -24,13 +27,28 @@ export function ApplicationProfileForm() {
   useEffect(() => {
     if (!profile) return
     let active = true
-    void getCustomerApplication(applicationId, profile.id).then((record) => {
-      if (!active) return
-      setApplication(record)
-      setForm(record.profile)
-    }).catch((cause: unknown) => {
-      if (active) setError(cause instanceof Error ? cause.message : 'Application could not be opened.')
-    }).finally(() => { if (active) setLoading(false) })
+    void (async () => {
+      try {
+        const record = await getCustomerApplication(applicationId, profile.id)
+        if (!active) return
+        setApplication(record)
+        setForm(record.profile)
+        if (record.status === 'info_requested') {
+          const requestedMessages = await listApplicationMessages(record.id)
+          if (!active) return
+          setMessages(requestedMessages)
+        }
+        if (record.status === 'completed') {
+          const releasedReport = await getAssessmentReport(record.id)
+          if (!active) return
+          setReport(releasedReport)
+        }
+      } catch (cause) {
+        if (active) setError(cause instanceof Error ? cause.message : 'Application could not be opened.')
+      } finally {
+        if (active) setLoading(false)
+      }
+    })()
     return () => { active = false }
   }, [applicationId, profile])
 
@@ -66,9 +84,31 @@ export function ApplicationProfileForm() {
     if (await save()) setStep((current) => Math.min(current + 1, steps.length - 1))
   }
 
+  async function resubmit() {
+    if (!form || !application) return
+    setBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      const saved = await saveCustomerApplicationProfile(application.id, form)
+      await resubmitRequestedApplication(application.id)
+      setApplication({ ...saved, status: 'in_review' })
+      setMessages([])
+      setNotice('Your updated application has been sent back to the assessor.')
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'The application could not be resubmitted.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   if (loading) return <main className="page-grid"><p className="dashboard-state">Loading application…</p></main>
   if (!profile) return <main className="page-grid"><p className="route-error" role="alert">Your account profile could not be loaded.</p></main>
   if (!application || !form) return <main className="page-grid"><p className="route-error" role="alert">{error || 'Application could not be opened.'}<br /><Link to="/customer">Return to applications</Link></p></main>
+  if (application.status === 'completed') {
+    if (!report) return <main className="workspace-page page-grid"><WorkspaceHeader name={profile.display_name || profile.email} onSignOut={signOut} /><p className="route-error" role="alert">{error || 'The released report could not be loaded.'}<br /><Link to="/customer">Return to applications</Link></p></main>
+    return <AssessmentReportPage application={application} report={report} customerName={profile.display_name || profile.email} onSignOut={signOut} />
+  }
   const editable = application.status === 'draft' || application.status === 'info_requested'
 
   return <main className="workspace-page page-grid">
@@ -80,6 +120,11 @@ export function ApplicationProfileForm() {
         <span className={`application-status status-${application.status}`}><i />{application.status.replace('_', ' ')}</span>
       </div>
       {!editable && <p className="form-message">This application is {application.status.replace('_', ' ')}. Profile edits are disabled until an assessor requests more information.</p>}
+      {application.status === 'info_requested' && <section className="customer-information-request">
+        <h2>Information requested by your assessor</h2>
+        <p>Review the request, update your profile or evidence, and resubmit when ready.</p>
+        {messages.map((item) => <blockquote key={item.id}>{item.message}<small>{new Date(item.created_at).toLocaleString()}</small></blockquote>)}
+      </section>}
       <div className="form-progress" aria-label={`Step ${step + 1} of ${steps.length}`}>
         {steps.map((label, index) => <button key={label} type="button" className={index === step ? 'progress-step is-current' : index < step ? 'progress-step is-done' : 'progress-step'} onClick={() => index <= step && setStep(index)} disabled={!editable || index > step}><span>0{index + 1}</span>{label}</button>)}
       </div>
@@ -133,10 +178,39 @@ export function ApplicationProfileForm() {
           <button type="button" className="secondary-button" onClick={() => void save()} disabled={!editable || busy}>{busy ? 'Saving…' : 'Save draft'}</button>
           <div>
             {step > 0 && <button type="button" className="text-button" onClick={() => setStep((current) => current - 1)}>← Previous</button>}
-            {step < steps.length - 1 ? <button type="button" className="primary-button" onClick={() => void nextStep()} disabled={!editable || busy}>Save & continue <span aria-hidden="true">↗</span></button> : <button type="button" className="primary-button" onClick={() => { void save().then((saved) => { if (saved) navigate('/customer') }) }} disabled={!editable || busy}>Save and return <span aria-hidden="true">↗</span></button>}
+            {step < steps.length - 1 ? <button type="button" className="primary-button" onClick={() => void nextStep()} disabled={!editable || busy}>Save & continue <span aria-hidden="true">↗</span></button> : application.status === 'info_requested' ? <button type="button" className="primary-button" onClick={() => void resubmit()} disabled={busy}>{busy ? 'Resubmitting…' : 'Resubmit for review'} <span aria-hidden="true">↗</span></button> : <button type="button" className="primary-button" onClick={() => { void save().then((saved) => { if (saved) navigate('/customer') }) }} disabled={!editable || busy}>Save and return <span aria-hidden="true">↗</span></button>}
           </div>
         </div>
       </form>
+    </section>
+  </main>
+}
+
+function AssessmentReportPage({ application, report, customerName, onSignOut }: {
+  application: CustomerApplication
+  report: Assessment
+  customerName: string
+  onSignOut: () => Promise<void>
+}) {
+  return <main className="workspace-page page-grid">
+    <WorkspaceHeader name={customerName} onSignOut={onSignOut} />
+    <section className="customer-report-page">
+      <Link className="back-link" to="/customer">← All applications</Link>
+      <p className="eyebrow"><span>03</span> Authorized assessor report</p>
+      <h1 className="workspace-title">Your assessment<br /><em>is ready.</em></h1>
+      <p className="report-release-date">Released {report.released_at ? new Date(report.released_at).toLocaleString() : 'by an authorized assessor'}</p>
+      <div className="report-score-card"><span>FINAL ASSESSMENT SCORE</span><strong>{report.final_score?.toFixed(2)} <small>/ 10</small></strong><b>{report.outcome_label}</b><p>Weighted score: {report.computed_score?.toFixed(2)} / 10 · Application created {new Date(application.created_at).toLocaleDateString()}</p></div>
+      {report.overall_notes && <section className="report-notes"><div className="rubric-section-heading"><div><span>01</span><h2>Assessor summary</h2></div></div><p>{report.overall_notes}</p></section>}
+      <section className="report-options"><div className="rubric-section-heading"><div><span>02</span><h2>Recommended pathways</h2></div></div>
+        {[...(report.recommendations ?? [])].sort((a, b) => a.rank - b.rank).map((recommendation) => <article className="report-option-card" key={`${recommendation.rank}-${recommendation.country}`}>
+          <span className="report-option-rank">OPTION 0{recommendation.rank}</span>
+          <h3>{recommendation.country}</h3>
+          <strong>{recommendation.pathway}</strong>
+          <p>{recommendation.rationale}</p>
+          <a href={recommendation.source_url} target="_blank" rel="noreferrer">Official source · checked {recommendation.source_checked_at} ↗</a>
+        </article>)}
+      </section>
+      <p className="report-disclaimer">This assessment is informational and reflects the evidence and sources reviewed on the dates shown. It is not legal advice, a guarantee of eligibility, or an application filing service.</p>
     </section>
   </main>
 }

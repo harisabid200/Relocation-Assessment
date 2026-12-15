@@ -1,6 +1,6 @@
 # Tasks and AI-DLC Units
 
-**Status:** Construction units 1–5 implementation is complete; unit 6 (reviewer assessment workflow) is next. Supabase migrations, RPC, and live RLS behavior still need environment verification.
+**Status:** Construction units 1–6 implementation is complete; unit 7 (AI document and pathway agent) is next. Supabase migrations, RPC, and live RLS behavior still need environment verification.
 
 The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–5 person team. Treat the durations and role assignments as planning examples until the team confirms them. Work one small unit at a time; obtain owner validation at the Inception gate and review the outcome of each unit before starting the next.
 
@@ -32,7 +32,7 @@ The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–
 3. [x] **Customer applications and evidence implementation:** multi-step profile drafts with exact age, profile-relevant private file uploads, own-application list, and status tracking. Supabase migration/RLS verification remains pending.
 4. [x] **Simulated payment implementation:** fixed PKR 5,000 action via an idempotent database function; customer UI labels it as a demo simulation. Live RPC/RLS checks remain pending.
 5. [x] **Rubric and scoring implementation:** Business Owner-managed versioned criteria and outcome thresholds; 0–10 weighted calculation; 100% active weight validation; application rubric pinning. Live Supabase migration/RLS checks remain pending.
-6. [ ] **Reviewer workflow:** queue, detail/evidence access, score review/override reason, request-info and resubmission, report release, audit trail.
+6. [x] **Reviewer workflow:** shared claim queue, owner assignment/reassignment, detail/evidence access, manual rubric scores and justified override, information requests and customer resubmission, report release, audit trail. Frontend build passes; live Supabase migration/RPC/RLS behavior remains unverified.
 7. [ ] **AI document and pathway agent:** extraction/check findings, official-source pathway search across countries with references/coverage notes, provider adapter, reviewer-visible draft and human approval controls.
 8. [ ] **Role dashboards:** customer, reviewer, and Business Owner views and accurate aggregate KPIs.
 9. [ ] **Hardening and release preparation:** regression against approved acceptance criteria, security review, staging verification, and completed release checklist.

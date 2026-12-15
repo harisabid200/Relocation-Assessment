@@ -20,7 +20,7 @@ Configure `http://localhost:5173/**` as an allowed Auth redirect URL in Supabase
 
 ## Database migration
 
-Apply `supabase/migrations/202612150001_profiles.sql` through `supabase/migrations/202612150005_rubric_configuration.sql` in order to the Supabase project using the SQL Editor. They create role/profile records, customer-owned drafts, a private evidence bucket, the PKR 5,000 payment simulation, and versioned rubric configuration. Uploaded files remain marked unscanned. Synthetic fixture documents may be used for AI demonstrations; do not send arbitrary customer uploads to AI until malware scanning and DeepSeek data handling/consent are reviewed.
+Apply `supabase/migrations/202612150001_profiles.sql` through `supabase/migrations/202612150006_reviewer_workflow.sql` in order to the Supabase project using the SQL Editor. They create role/profile records, customer-owned drafts, private evidence storage, the PKR 5,000 payment simulation, rubric configuration, and reviewer workflow tables and RPCs. Migration 006 has not been applied to or verified against a live Supabase project. Uploaded files remain marked unscanned. Synthetic fixture documents may be used for AI demonstrations; do not send arbitrary customer uploads to AI until malware scanning and DeepSeek data handling/consent are reviewed.
 
 ## Synthetic team test data
 
@@ -36,4 +36,4 @@ For local function development, copy `supabase/functions/.env.example` to `supab
 
 ## Current unit
 
-Customer signup/login/password recovery, role-based route guards, Business Owner invitations, multi-application profile drafts, private evidence uploads, PKR 5,000 simulated payment, and rubric configuration are implemented. Reviewer assessment and AI workflows are added in later units.
+Customer signup/login/password recovery, role-based route guards, Business Owner invitations, multi-application profile drafts, private evidence uploads, PKR 5,000 simulated payment, rubric configuration, reviewer assignment and manual assessment, information requests, and released customer reports are implemented. AI document/pathway analysis and role dashboard aggregates are later units. Supabase migrations and role access still need live project verification.

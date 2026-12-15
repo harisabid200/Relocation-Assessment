@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS)
 
-**Status:** Inception draft. The downloaded project Markdown provides the detailed requirements baseline. Owner decisions recorded: all-country pathway discovery with official sources for customer-facing recommendations, three distinct destination countries, fixed-fee simulated payment of PKR 5,000, AI-assisted and manual assessment modes, React + TypeScript, Swiss white/deep-blue visual direction, DeepSeek for the prototype behind a replaceable adapter, and GitHub repository `harisabid200/Relocation-Assessment`. AI data handling and deployment remain open. The separate source SRS document is present in the reference folder but has not been independently reviewed here.
+**Status:** Inception baseline with construction units 1–6 implemented. Owner decisions recorded: all-country pathway discovery with official sources for customer-facing recommendations, three distinct destination countries, fixed-fee simulated payment of PKR 5,000, AI-assisted and manual assessment modes, React + TypeScript, Swiss white/deep-blue visual direction, DeepSeek for the prototype behind a replaceable adapter, and GitHub repository `harisabid200/Relocation-Assessment`. The owner deferred malware-scanner deployment for the current prototype and approved synthetic documents for team AI demonstrations; arbitrary customer uploads must remain outside AI document analysis until scanning and DeepSeek data handling/consent are reviewed. Other AI data handling and deployment details remain open. The separate source SRS document is present in the reference folder but has not been independently reviewed here.
 
 ## 1. Business Requirements Document (BRD)
 
@@ -68,7 +68,7 @@ Customers need a consistent, explainable assessment of relocation options based 
 
 ### FR-4 Reviewer assessment and report release
 
-- **FR-4.1** Reviewers see a sortable/filterable queue of submitted or resubmitted applications and can open their permitted application details.
+- **FR-4.1** Reviewers see submitted unclaimed applications in a shared queue and can claim one; the database allows only one active reviewer assignment. Reviewers also see assigned applications. Business Owners can assign or reassign an application to a reviewer.
 - **FR-4.2** Reviewers can inspect profile data and supporting documents using access-controlled links.
 - **FR-4.3** The reviewer can choose AI-assisted assessment or manual assessment for an application.
 - **FR-4.4** In manual mode, the reviewer scores each active rubric criterion from 0 to 10, enters evidence notes, and receives a final score computed as the weighted average on a 0–10 scale. The reviewer also enters three distinct destination countries, one or more pathway details per country, and a rationale for each recommendation. The system generates a report draft from those fields.
@@ -131,6 +131,9 @@ in_review --reviewer releases report--> completed
 - **AC-16:** A customer cannot mark another customer's application paid, change the fixed amount, or create duplicate payment records by repeating the action.
 - **AC-17:** Rubric activation is rejected without at least one active criterion, active weights totaling 100%, and an outcome threshold beginning at 0. A reviewer score outside 0–10 is rejected; valid scores produce the weighted 0–10 result.
 - **AC-18:** Payment/submission is rejected if no active rubric exists. Successful simulated payment pins the active rubric version and transitions the application to `submitted` atomically.
+- **AC-19:** The shared unclaimed queue exposes only queue metadata before claim. Two reviewers cannot claim the same application; only its active reviewer can see full case details, assess, request information, or release. A Business Owner can reassign submitted, in-review, or information-requested applications, and the current information-requested status is preserved.
+- **AC-20:** A reviewer can save a manual assessment only when every active pinned criterion has one score from 0 to 10, any override has a reason, and exactly three recommendations have distinct countries, pathway details, rationale, HTTPS source, and check date. The weighted score and report release are performed through authorized database functions.
+- **AC-21:** Assignment, claim, information-request, resubmission, assessment-save, and report-release actions store actor, timestamp, and applicable before/after state for authorized audit review.
 
 ## 4. Non-functional requirements
 
