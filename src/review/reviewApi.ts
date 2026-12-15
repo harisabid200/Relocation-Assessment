@@ -138,6 +138,23 @@ export async function listReviewers() {
   return (data ?? []) as ReviewerAccount[]
 }
 
+export async function getOwnerDashboardSummary() {
+  if (!supabase) throw new Error('Supabase is not configured.')
+  const [inProgressResult, completedResult, reviewersResult] = await Promise.all([
+    supabase.from('applications').select('id', { count: 'exact', head: true }).in('status', ['submitted', 'in_review', 'info_requested']),
+    supabase.from('applications').select('id', { count: 'exact', head: true }).eq('status', 'completed'),
+    supabase.rpc('list_reviewers'),
+  ])
+  if (inProgressResult.error) throw inProgressResult.error
+  if (completedResult.error) throw completedResult.error
+  if (reviewersResult.error) throw reviewersResult.error
+  return {
+    inProgress: inProgressResult.count ?? 0,
+    completed: completedResult.count ?? 0,
+    reviewers: reviewersResult.data?.length ?? 0,
+  }
+}
+
 export async function claimApplication(applicationId: string) {
   if (!supabase) throw new Error('Supabase is not configured.')
   const { error } = await supabase.rpc('claim_application', { target_application_id: applicationId })

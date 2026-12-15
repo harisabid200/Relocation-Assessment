@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { WorkspaceHeader } from '../auth/OwnerInvitePage'
 import { ApplicationDocumentsPanel } from '../applications/ApplicationDocumentsPanel'
 import { LoadError } from '../ui/LoadError'
+import { DashboardLayout, DashboardMetrics } from '../auth/DashboardLayout'
 import {
   getReviewerCase,
   claimApplication,
@@ -14,6 +15,11 @@ import {
   type PathwayRecommendation,
   type ReviewerCase,
 } from './reviewApi'
+
+const reviewerNavigation = [
+  { label: 'Overview', to: '/reviewer' },
+  { label: 'Assessment queue', to: '#assessment-queue', anchor: true },
+]
 
 export function ReviewerWorkspace() {
   const { applicationId } = useParams()
@@ -67,46 +73,58 @@ function ReviewerQueuePage() {
     .sort((a, b) => dateOrder === 'newest'
       ? new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
       : new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
-  const unclaimed = filteredApplications.filter((application) => application.status === 'submitted' && !application.assignedToMe)
-  const assigned = filteredApplications.filter((application) => application.assignedToMe)
+  const allUnclaimed = applications.filter((application) => application.status === 'submitted' && !application.assignedToMe)
+  const allAssigned = applications.filter((application) => application.assignedToMe)
 
-  return <main className="workspace-page page-grid">
-    <WorkspaceHeader name={profile?.display_name || profile?.email || 'Reviewer'} onSignOut={signOut} />
-    <section className="review-workspace">
-      <p className="eyebrow"><span>01</span> Reviewer / assessor</p>
-      <h1 className="workspace-title">Evidence first.<br /><em>Review clearly.</em></h1>
-      <p className="hero-description">Claim an unassigned application or continue an assessment already assigned to you.</p>
-      {error && <p className="form-message is-error" role="alert">{error}</p>}
-      {loading ? <p className="dashboard-state" role="status">Loading assessment queue…</p> : loadFailed ? <LoadError message="The assessment queue could not be loaded." onRetry={() => void refresh()} /> : <>
-        <div className="queue-controls">
-          <label>Status<select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option value="all">All active</option><option value="submitted">Unclaimed</option><option value="in_review">In review</option><option value="info_requested">Information requested</option></select></label>
-          <label>Current country<input value={countryFilter} onChange={(event) => setCountryFilter(event.target.value)} placeholder="Filter by country" /></label>
-          <label>Order<select value={dateOrder} onChange={(event) => setDateOrder(event.target.value as 'newest' | 'oldest')}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+  if (!profile || profile.role !== 'reviewer') return null
+
+  return <DashboardLayout profile={profile} onSignOut={signOut} navigation={reviewerNavigation}>
+    <section className="dashboard-view">
+      <header className="dashboard-page-heading">
+        <div>
+          <p className="dashboard-overline">Reviewer / Overview</p>
+          <h1>Assessment queue</h1>
+          <p>Claim an unassigned case or continue an assessment assigned to you.</p>
         </div>
-        <ReviewQueueSection title="Unclaimed applications" count={unclaimed.length}>
-          {unclaimed.length === 0 ? <p className="dashboard-state">No unclaimed applications match the current filters.</p> : unclaimed.map((application) => <article className="review-queue-row" key={application.id}>
-            <div className="review-queue-main"><strong>Relocation assessment</strong><small>Created {new Date(application.created_at).toLocaleDateString()} · {application.profile.personal.currentCountry || 'Current country not provided'}</small></div>
-            <span className="application-status status-submitted"><i />Unclaimed</span>
-            <button className="secondary-button" type="button" disabled={busyId === application.id} onClick={() => void claim(application.id)}>{busyId === application.id ? 'Claiming…' : 'Claim application'}</button>
-          </article>)}
-        </ReviewQueueSection>
-        <ReviewQueueSection title="Assigned to me" count={assigned.length}>
-          {assigned.length === 0 ? <p className="dashboard-state">No assigned applications match the current filters.</p> : assigned.map((application) => <Link className="review-queue-row review-queue-link" key={application.id} to={`/reviewer/applications/${application.id}`}>
-            <div className="review-queue-main"><strong>Relocation assessment</strong><small>Submitted {new Date(application.created_at).toLocaleDateString()} · {application.profile.personal.currentCountry || 'Current country not provided'}</small></div>
-            <span className={`application-status status-${application.status}`}><i />{application.status.replace('_', ' ')}</span>
-            <span className="application-arrow" aria-hidden="true">↗</span>
-          </Link>)}
-        </ReviewQueueSection>
+        <button className="secondary-button" type="button" onClick={() => void refresh()} disabled={loading}>Refresh queue</button>
+      </header>
+
+      {error && <p className="form-message is-error dashboard-action-error" role="alert">{error}</p>}
+      {loading ? <p className="dashboard-loading" role="status">Loading assessment queue…</p> : loadFailed ? <LoadError message="The assessment queue could not be loaded." onRetry={() => void refresh()} /> : <>
+        <DashboardMetrics metrics={[
+          { label: 'Assigned to me', value: allAssigned.length },
+          { label: 'Available to claim', value: allUnclaimed.length },
+          { label: 'In review', value: allAssigned.filter((item) => item.status === 'in_review').length },
+          { label: 'Waiting for customer', value: allAssigned.filter((item) => item.status === 'info_requested').length },
+        ]} />
+
+        <section className="dashboard-panel" id="assessment-queue">
+          <div className="dashboard-panel-heading">
+            <div><h2>Cases</h2><p>Review status, current country, and assignment.</p></div>
+            <div className="dashboard-filters">
+              <label>Status<select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option value="all">All active</option><option value="submitted">Unclaimed</option><option value="in_review">In review</option><option value="info_requested">Information requested</option></select></label>
+              <label>Country<input value={countryFilter} onChange={(event) => setCountryFilter(event.target.value)} placeholder="Filter by country" /></label>
+              <label>Order<select value={dateOrder} onChange={(event) => setDateOrder(event.target.value as 'newest' | 'oldest')}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+            </div>
+          </div>
+          {filteredApplications.length === 0 ? <p className="dashboard-empty">{applications.length === 0 ? 'No cases are currently assigned or available to claim.' : 'No cases match these filters.'}</p> : <div className="dashboard-table-wrap">
+            <table className="dashboard-table">
+              <thead><tr><th>Assessment</th><th>Current country</th><th>Status</th><th></th></tr></thead>
+              <tbody>{filteredApplications.map((application) => <tr key={application.id}>
+                <td>{new Date(application.created_at).toLocaleDateString()}</td>
+                <td>{application.profile.personal.currentCountry || 'Not provided'}</td>
+                <td><span className={`dashboard-status status-${application.status}`}><i />{application.assignedToMe ? application.status.replace(/_/g, ' ') : 'Available to claim'}</span></td>
+                <td>{application.assignedToMe
+                  ? <Link className="dashboard-inline-link" to={`/reviewer/applications/${application.id}`}>Continue review</Link>
+                  : <button className="dashboard-inline-button" type="button" disabled={busyId === application.id} onClick={() => void claim(application.id)}>{busyId === application.id ? 'Claiming…' : 'Claim case'}</button>}
+                </td>
+              </tr>)}</tbody>
+            </table>
+          </div>}
+        </section>
       </>}
     </section>
-  </main>
-}
-
-function ReviewQueueSection({ title, count, children }: { title: string; count: number; children: ReactNode }) {
-  return <section className="review-queue-section">
-    <div className="application-list-heading"><span>{title}</span><span>{String(count).padStart(2, '0')} TOTAL</span></div>
-    {children}
-  </section>
+  </DashboardLayout>
 }
 
 function ReviewerAssessmentPage({ applicationId }: { applicationId: string }) {

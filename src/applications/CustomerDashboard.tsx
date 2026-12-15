@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
-import { WorkspaceHeader } from '../auth/OwnerInvitePage'
+import { DashboardLayout, DashboardMetrics } from '../auth/DashboardLayout'
 import { LoadError } from '../ui/LoadError'
 import { createCustomerApplication, listCustomerApplications } from './applicationApi'
 import type { CustomerApplication } from './applicationTypes'
@@ -13,6 +13,11 @@ const statusLabels: Record<CustomerApplication['status'], string> = {
   info_requested: 'Information requested',
   completed: 'Report ready',
 }
+
+const navigation = [
+  { label: 'Overview', to: '/customer' },
+  { label: 'My applications', to: '#applications', anchor: true },
+]
 
 export function CustomerDashboard() {
   const { profile, signOut } = useAuth()
@@ -30,7 +35,7 @@ export function CustomerDashboard() {
     setError('')
     try {
       setApplications(await listCustomerApplications(profile.id))
-    } catch (cause) {
+    } catch {
       setApplications([])
       setLoadFailed(true)
     } finally {
@@ -54,42 +59,56 @@ export function CustomerDashboard() {
     }
   }
 
-  return <main className="workspace-page page-grid">
-    <WorkspaceHeader name={profile?.display_name || profile?.email || 'Customer'} onSignOut={signOut} />
-    <section className="customer-dashboard">
-      <div className="customer-heading">
-        <div>
-          <p className="eyebrow"><span>01</span> Customer workspace</p>
-          <h1 className="workspace-title">Your next move<br /><em>starts here.</em></h1>
-          <p className="hero-description">Keep your relocation assessments and reports together. You can create more than one application.</p>
-        </div>
-        <button className="primary-button new-application-button" onClick={() => void startApplication()} disabled={busy || loadFailed}>
-          {busy ? 'Opening…' : 'Start an application'}<span aria-hidden="true">↗</span>
-        </button>
-      </div>
+  if (!profile || profile.role !== 'customer') return null
+  const inProgress = applications.filter((application) => application.status !== 'completed').length
+  const needsAttention = applications.filter((application) => application.status === 'info_requested').length
+  const reportsReady = applications.filter((application) => application.status === 'completed').length
 
-      {error && <p className="form-message is-error dashboard-error" role="alert">{error}</p>}
-      {!loading && !loadFailed && <div className="application-list-heading"><span>YOUR APPLICATIONS</span><span>{applications.length.toString().padStart(2, '0')} TOTAL</span></div>}
-      {loading ? <p className="dashboard-state" role="status">Loading your applications…</p> : loadFailed ? <LoadError message="Your applications could not be loaded." onRetry={() => void refresh()} /> : applications.length === 0 ? (
-        <div className="application-empty">
-          <span className="step-number">NO APPLICATIONS YET</span>
-          <h2>A considered start.</h2>
-          <p>Create a draft, then add your profile details and evidence as you go.</p>
-          <button className="text-button" onClick={() => void startApplication()} disabled={busy}>Create your first draft <span aria-hidden="true">↗</span></button>
+  return <DashboardLayout profile={profile} onSignOut={signOut} navigation={navigation}>
+    <section className="dashboard-view">
+      <header className="dashboard-page-heading">
+        <div>
+          <p className="dashboard-overline">Customer / Overview</p>
+          <h1>Your assessments</h1>
+          <p>Continue an application or review a released report.</p>
         </div>
-      ) : (
-        <div className="application-list">
-          {applications.map((application, index) => (
-            <Link className="application-row" key={application.id} to={`/customer/applications/${application.id}`}>
-              <span className="application-index">{String(index + 1).padStart(2, '0')}</span>
-              <span className="application-summary"><strong>Relocation assessment</strong><small>Started {new Date(application.created_at).toLocaleDateString()}</small></span>
-              <span className={`application-status status-${application.status}`}><i />{statusLabels[application.status]}</span>
-              <span className="application-arrow" aria-hidden="true">↗</span>
-            </Link>
-          ))}
-        </div>
-      )}
-      <p className="dashboard-footnote">A report is only visible after an authorized assessor approves its release.</p>
+        <button className="primary-button" onClick={() => void startApplication()} disabled={busy || loadFailed}>
+          {busy ? 'Opening…' : 'Start an application'}
+        </button>
+      </header>
+
+      {error && <p className="form-message is-error dashboard-action-error" role="alert">{error}</p>}
+      {loading ? <p className="dashboard-loading" role="status">Loading your applications…</p> : loadFailed ? <LoadError message="Your applications could not be loaded." onRetry={() => void refresh()} /> : <>
+        <DashboardMetrics metrics={[
+          { label: 'Applications', value: applications.length },
+          { label: 'In progress', value: inProgress },
+          { label: 'Needs your attention', value: needsAttention },
+          { label: 'Reports ready', value: reportsReady },
+        ]} />
+
+        <section className="dashboard-panel" id="applications">
+          <div className="dashboard-panel-heading">
+            <div><h2>My applications</h2><p>Each application contains its own profile, evidence, and assessment.</p></div>
+            {applications.length > 0 && <button className="dashboard-inline-button" onClick={() => void startApplication()} disabled={busy}>New application</button>}
+          </div>
+          {applications.length === 0 ? <div className="dashboard-empty">
+            <h3>No applications yet</h3>
+            <p>Your applications will appear here after you create one.</p>
+            <button className="secondary-button" onClick={() => void startApplication()} disabled={busy}>Start your first application</button>
+          </div> : <div className="dashboard-table-wrap">
+            <table className="dashboard-table">
+              <thead><tr><th>Application</th><th>Created</th><th>Status</th><th></th></tr></thead>
+              <tbody>{applications.map((application) => <tr key={application.id}>
+                <td><Link to={`/customer/applications/${application.id}`}>Relocation assessment</Link></td>
+                <td>{new Date(application.created_at).toLocaleDateString()}</td>
+                <td><span className={`dashboard-status status-${application.status}`}><i />{statusLabels[application.status]}</span></td>
+                <td><Link className="dashboard-inline-link" to={`/customer/applications/${application.id}`}>{application.status === 'completed' ? 'View report' : 'Open'}</Link></td>
+              </tr>)}</tbody>
+            </table>
+          </div>}
+        </section>
+        <p className="dashboard-footnote">A report is visible after an authorized assessor approves its release.</p>
+      </>}
     </section>
-  </main>
+  </DashboardLayout>
 }

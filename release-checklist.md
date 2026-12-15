@@ -13,6 +13,7 @@
 - [ ] Exercise signup, login, password reset, database-backed customer/reviewer/owner flows, and authorization with controlled test accounts.
 - [ ] Simulate API failures on each data-backed screen and confirm errors replace zero/empty states, retry works, and dependent actions stay unavailable until data loads.
 - [ ] Review the Vercel build output and resolve the reported JavaScript chunk size warning if required by the performance target.
+- [ ] Visually review customer, business owner, and reviewer dashboards at supported desktop and mobile widths using real accounts for each role.
 
 ## Requirements and scope
 
