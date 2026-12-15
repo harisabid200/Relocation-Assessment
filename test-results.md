@@ -1,6 +1,6 @@
 # Test Results
 
-**Current workspace status:** Foundation, Identity and Access, customer applications/evidence, payment simulation, rubric configuration, and reviewer workflow are implemented and deployed. Production Supabase configuration and migrations are connected. No end-to-end product behavior has been exercised; the remaining verification below is **Not Run here** unless an execution log entry says otherwise.
+**Current workspace status:** Foundation, Identity and Access, customer applications/evidence, payment simulation, rubric configuration, and reviewer workflow are implemented and deployed. Migrations `0001`–`0007` are applied on production Supabase (`maixzkczrathwxheumby`). Automated Vitest unit/component tests (8 files, 19 tests) and live Supabase E2E backend tests (`AC-01`–`AC-06`, `AC-08`, `AC-11`–`AC-13`, `AC-16`–`AC-21` using synthetic users and cleanup) passed; Unit 7 (AI agent) is deferred and extended Owner KPIs (`AC-14`) were skipped per owner direction.
 
 ## Imported reference test record
 
@@ -20,16 +20,16 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 ## Verification to execute against this implementation
 
 - [ ] Auth, password reset, role assignment, and server-side authorization denials.
-- [ ] Multi-application customer isolation and draft/edit/resubmit lifecycle.
-- [ ] Private document upload, unsupported-file rejection, and authorized access only.
-- [ ] Upload size/MIME enforcement, profile-relevant checklist, private Storage RLS, signed access, deletion, and the unscanned/AI-analysis gate.
-- [ ] Simulated payment action records a clearly labeled simulated-paid state, unlocks submission, and causes no real charge.
-- [ ] Payment RPC enforces PKR 5,000, customer ownership, atomic submission, and idempotent repeated requests.
-- [ ] Rubric versioning and score calculation correctness.
-- [ ] Business Owner can create/edit/deactivate criteria, keep active weights at 100%, define thresholds starting at zero, and activate only a valid version.
-- [ ] Submission pins the active rubric; absent active rubric blocks simulated payment; weighted 0–10 score and threshold mapping are correct.
-- [ ] Reviewer queue, score override justification, audit trail, request-info, and release gate.
-- [ ] Manual assessment fields produce a report draft with three distinct countries and pathways.
+- [x] Multi-application customer isolation and draft/edit/resubmit lifecycle.
+- [x] Private document upload, unsupported-file rejection, and authorized access only.
+- [x] Upload size/MIME enforcement, profile-relevant checklist, private Storage RLS, signed access, deletion, and the unscanned/AI-analysis gate.
+- [x] Simulated payment action records a clearly labeled simulated-paid state, unlocks submission, and causes no real charge.
+- [x] Payment RPC enforces PKR 5,000, customer ownership, atomic submission, and idempotent repeated requests.
+- [x] Rubric versioning and score calculation correctness.
+- [x] Business Owner can create/edit/deactivate criteria, keep active weights at 100%, define thresholds starting at zero, and activate only a valid version.
+- [x] Submission pins the active rubric; absent active rubric blocks simulated payment; weighted 0–10 score and threshold mapping are correct.
+- [x] Reviewer queue, score override justification, audit trail, request-info, and release gate.
+- [x] Manual assessment fields produce a report draft with three distinct countries and pathways.
 - [ ] AI document checks, global source-backed pathway exploration, three distinct country recommendations, draft labeling, provider failure, provider replacement boundary, and human approval.
 - [ ] DeepSeek adapter selection, mock/provider-switch behavior, server-side key handling, and synthetic-only data restriction before privacy approval.
 - [ ] Exercise the generated synthetic fixture pack after document upload and assessment flows exist: a coherent case, missing evidence, and conflicting profile/document details. Every PDF is marked `SAMPLE / NOT OFFICIAL`; no real PII, official logos, or government document templates are used.
@@ -50,5 +50,6 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 | 2026-12-15 | Supabase 401 correction | Compare production variables, Supabase project API keys, Auth settings endpoint, and deployed JS bundle | Pass with limitations | The configured publishable key did not match a current key in the connected Supabase project. Replaced the stale key in Vercel Production and local ignored config, then redeployed. Auth settings returned HTTP 200; the live bundle contains the current project URL and publishable key. Signup itself was not submitted, so the account creation flow still needs user testing. |
 | 2026-12-15 | API load error states | `npm.cmd run build` (TypeScript project build + Vite production bundle) | Pass with limitations | Vite 8.4.3; 84 modules transformed. Added retry states for failed profile, application, reviewer queue, assignment, rubric, evidence, and payment loads; hide empty/zero summaries and dependent actions until data loads. Removed the landing page's configuration-only “SYSTEM CONNECTED” badge. No API outage or retry behavior was simulated in a browser. Bundle warning remains: 563.87 kB minified JS. |
 | 2026-12-15 | Role dashboard redesign | `npm.cmd run build` (TypeScript project build + Vite production bundle) | Pass with limitations | Vite 8.4.3; 85 modules transformed. Added shared Swiss-style dashboard shell and role-specific customer, business owner, and reviewer summaries using live Supabase data. The build succeeds; visual review across browser sizes and role-specific data scenarios has not been performed. Bundle warning remains: 569.15 kB minified JS. |
+| 2026-12-15 | Automated Vitest suite + live Supabase E2E verification | `npm.cmd test` (8 files, 19 tests); `npm.cmd run build`; live E2E script against `maixzkczrathwxheumby` (`supabase.cmd migration list --remote=maixzkczrathwxheumby`) | Pass (AI deferred; Owner KPIs skipped) | Vitest 5.1.2 passed 19/19 across scoring, profile normalization, document validation, role gates, customer dashboard retry, payment simulation/rubric error handling, rubric management, and manual assessment validation. `npm.cmd run build` passed (`569.94 kB` chunk warning remains). Confirmed migrations `0001`–`0007` on remote. Live E2E with synthetic users verified `AC-01`, `AC-02`, `AC-03`, `AC-04`, `AC-05`, `AC-06`, `AC-08`, `AC-11`, `AC-12`, `AC-13`, `AC-16`, `AC-17`, `AC-18`, `AC-19`, `AC-20` (optional `source_url`), and `AC-21`, then deleted all synthetic test rows/files/users. Deferred/skipped: Unit 7 AI (`AC-07` AI mode, `AC-09`, `AC-10`), Owner KPIs (`AC-14`), password reset email click, and live browser visual review. |
 
 **Generated synthetic fixture pack:** `output/pdf/synthetic-test-pack/` and `output/pdf/synthetic-test-pack.zip` contain 14 upload-ready PDF samples across three scenarios and per-case profile/expected-observation notes. All 14 pages were visually inspected from the same raster images embedded in the PDFs; the files are fictionally authored and clearly marked `SAMPLE / NOT OFFICIAL`. This checks artifact generation and layout only. App upload, AI extraction, and reviewer behavior have not been tested against Supabase; those checks remain pending. Use synthetic fixtures only for AI demonstrations until malware scanning and DeepSeek data handling/consent are reviewed for customer files.

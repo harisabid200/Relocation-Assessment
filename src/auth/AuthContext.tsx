@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
 
@@ -27,6 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const [loading, setLoading] = useState(isSupabaseConfigured)
   const [authLoadFailed, setAuthLoadFailed] = useState(false)
+  const profileUserId = useRef<string | null>(null)
 
   useEffect(() => {
     const client = supabase
@@ -41,6 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .single()
       if (!active) return
       setProfile(error ? null : (data as UserProfile))
+      profileUserId.current = error ? null : userId
       setAuthLoadFailed(Boolean(error))
       setLoading(false)
     }
@@ -64,16 +66,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false)
     })
 
-    const { data: authListener } = client.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: authListener } = client.auth.onAuthStateChange((event, nextSession) => {
       if (!active) return
       setSession(nextSession)
-      setProfile(null)
-      setAuthLoadFailed(false)
       if (nextSession) {
+        // Supabase refreshes tokens when the browser regains focus. Keep the
+        // already-loaded profile so that routine refreshes do not blank routes.
+        if (profileUserId.current === nextSession.user.id && event !== 'USER_UPDATED') return
+        profileUserId.current = null
+        setProfile(null)
+        setAuthLoadFailed(false)
         setLoading(true)
         queueMicrotask(() => void loadProfile(nextSession.user.id))
       }
-      else setLoading(false)
+      else {
+        profileUserId.current = null
+        setProfile(null)
+        setAuthLoadFailed(false)
+        setLoading(false)
+      }
     })
 
     return () => {
@@ -100,6 +111,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (sessionError) throw sessionError
         setSession(sessionData.session)
         if (!sessionData.session) {
+          profileUserId.current = null
           setProfile(null)
           return
         }
@@ -109,12 +121,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           .eq('id', sessionData.session.user.id)
           .single()
         if (error) {
+          profileUserId.current = null
           setProfile(null)
           setAuthLoadFailed(true)
         } else {
+          profileUserId.current = sessionData.session.user.id
           setProfile(data as UserProfile)
         }
       } catch {
+        profileUserId.current = null
         setProfile(null)
         setAuthLoadFailed(true)
       } finally {

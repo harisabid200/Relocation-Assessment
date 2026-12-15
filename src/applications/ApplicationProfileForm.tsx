@@ -213,7 +213,7 @@ function AssessmentReportPage({ application, report, customerName, onSignOut }: 
           <h3>{recommendation.country}</h3>
           <strong>{recommendation.pathway}</strong>
           <p>{recommendation.rationale}</p>
-          <a href={recommendation.source_url} target="_blank" rel="noreferrer">Official source · checked {recommendation.source_checked_at} ↗</a>
+          {recommendation.source_url ? <a href={recommendation.source_url} target="_blank" rel="noreferrer">Official source · checked {recommendation.source_checked_at} ↗</a> : <span>Official source link not provided · checked {recommendation.source_checked_at}</span>}
         </article>)}
       </section>
       <p className="report-disclaimer">This assessment is informational and reflects the evidence and sources reviewed on the dates shown. It is not legal advice, a guarantee of eligibility, or an application filing service.</p>

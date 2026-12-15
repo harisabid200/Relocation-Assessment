@@ -44,9 +44,15 @@ export function DashboardLayout({
           const number = String(index + 1).padStart(2, '0')
           if (item.anchor) {
             const active = location.hash === item.to
-            return <a className={active ? 'dashboard-nav-link is-active' : 'dashboard-nav-link'} href={item.to} key={item.label} aria-current={active ? 'location' : undefined}>
+            return <Link
+              className={active ? 'dashboard-nav-link is-active' : 'dashboard-nav-link'}
+              to={{ pathname: location.pathname, search: location.search, hash: item.to }}
+              key={item.label}
+              aria-current={active ? 'location' : undefined}
+              onClick={() => document.getElementById(item.to.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            >
               <span>{number}</span><strong>{item.label}</strong>
-            </a>
+            </Link>
           }
           return <NavLink className={({ isActive }) => isActive && !(location.hash && location.pathname === item.to) ? 'dashboard-nav-link is-active' : 'dashboard-nav-link'} to={item.to} end key={item.label}>
             <span>{number}</span><strong>{item.label}</strong>

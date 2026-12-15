@@ -39,9 +39,12 @@ export function PaymentPanel({ applicationId, status, onPaid }: {
       const recorded = await simulateAssessmentPayment(applicationId)
       setPayment(recorded)
       onPaid(recorded)
-    } catch {
+    } catch (cause) {
       setLoadFailed(true)
-      setError('Payment could not be confirmed. Check the current status before trying again.')
+      const paymentError = cause instanceof Error ? cause.message.toLowerCase() : ''
+      setError(paymentError.includes('rubric is not configured')
+        ? 'The assessment rubric is not active yet. Ask the Business Owner to configure and activate it before trying payment again. No payment was recorded.'
+        : 'Payment could not be confirmed. Check the current status before trying again.')
       try {
         setPayment(await getApplicationPayment(applicationId))
         setLoadFailed(false)

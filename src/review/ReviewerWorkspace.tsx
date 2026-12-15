@@ -178,9 +178,10 @@ function ReviewerAssessmentPage({ applicationId }: { applicationId: string }) {
     }
     const countries = recommendations.map((item) => item.country.trim().toLocaleLowerCase())
     if (recommendations.some((item) => !item.country.trim() || !item.pathway.trim() || !item.rationale.trim()
-      || !item.source_url.startsWith('https://') || !/^\d{4}-\d{2}-\d{2}$/.test(item.source_checked_at))
+      || (Boolean(item.source_url.trim()) && !item.source_url.startsWith('https://'))
+      || !/^\d{4}-\d{2}-\d{2}$/.test(item.source_checked_at))
       || new Set(countries).size !== 3) {
-      setError('Enter three complete pathway options with distinct countries, HTTPS sources, and source check dates.')
+      setError('Enter three complete pathway options with distinct countries and source check dates. Source links are optional, but provided links must use HTTPS.')
       return
     }
     if (overrideScore.trim() && (!Number.isFinite(Number(overrideScore)) || Number(overrideScore) < 0 || Number(overrideScore) > 10 || !overrideReason.trim())) {
@@ -296,7 +297,7 @@ function ReviewerAssessmentPage({ applicationId }: { applicationId: string }) {
         </section>
 
         <section className="review-recommendations-section">
-          <div className="rubric-section-heading"><div><span>03</span><h2>Three pathway options</h2></div><span className="rubric-helper">Use three distinct countries and current official sources.</span></div>
+          <div className="rubric-section-heading"><div><span>03</span><h2>Three pathway options</h2></div><span className="rubric-helper">Use three distinct countries. Official source links are optional.</span></div>
           <p className="review-source-note">Recommendations are assessor-entered in this manual workflow. Confirm each source before release; the platform does not verify pathway eligibility.</p>
           {recommendations.map((recommendation, index) => <article className="pathway-entry" key={recommendation.rank}>
             <div className="pathway-entry-heading"><strong>OPTION 0{index + 1}</strong><span>Rank {index + 1}</span></div>
@@ -304,7 +305,7 @@ function ReviewerAssessmentPage({ applicationId }: { applicationId: string }) {
               <label className="profile-field">Country<input maxLength={120} value={recommendation.country} onChange={(event) => updateRecommendation(index, 'country', event.target.value)} disabled={!isReviewable} required /></label>
               <label className="profile-field">Pathway name<input maxLength={250} value={recommendation.pathway} onChange={(event) => updateRecommendation(index, 'pathway', event.target.value)} disabled={!isReviewable} required /></label>
               <label className="profile-field is-wide">Why it may fit<textarea rows={3} maxLength={3000} value={recommendation.rationale} onChange={(event) => updateRecommendation(index, 'rationale', event.target.value)} disabled={!isReviewable} required /></label>
-              <label className="profile-field is-wide">Official source URL<input type="url" maxLength={2000} value={recommendation.source_url} onChange={(event) => updateRecommendation(index, 'source_url', event.target.value)} disabled={!isReviewable} placeholder="https://government.example/pathway" required /></label>
+              <label className="profile-field is-wide">Official source URL (optional)<input type="url" maxLength={2000} value={recommendation.source_url} onChange={(event) => updateRecommendation(index, 'source_url', event.target.value)} disabled={!isReviewable} placeholder="https://government.example/pathway" /></label>
               <label className="profile-field">Source checked on<input type="date" value={recommendation.source_checked_at} onChange={(event) => updateRecommendation(index, 'source_checked_at', event.target.value)} disabled={!isReviewable} required /></label>
             </div>
           </article>)}
