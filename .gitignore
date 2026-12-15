@@ -7,3 +7,4 @@ dist/
 *.tsbuildinfo
 .vercel/
 supabase/.temp/
+scripts/generate_spec_pdfs.py
