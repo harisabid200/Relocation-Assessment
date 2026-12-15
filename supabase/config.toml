@@ -2,3 +2,29 @@ project_id = "relocation-assessment-platform"
 
 [functions.invite-user]
 verify_jwt = true
+
+[remotes.production]
+project_id = "maixzkczrathwxheumby"
+
+[remotes.production.auth]
+additional_redirect_urls = ["https://relocation-assessment-platform.vercel.app/login", "https://relocation-assessment-platform.vercel.app/update-password"]
+site_url = "https://relocation-assessment-platform.vercel.app"
+
+[remotes.production.auth.email]
+enable_confirmations = true
+max_frequency = "1m0s"
+otp_length = 8
+
+[remotes.production.auth.sms]
+enable_confirmations = true
+
+[remotes.production.db.pooler]
+default_pool_size = 15
+max_client_conn = 200
+
+[remotes.production.storage.vector]
+enabled = false
+
+[remotes.production.auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true

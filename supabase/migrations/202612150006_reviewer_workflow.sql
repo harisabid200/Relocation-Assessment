@@ -64,7 +64,7 @@ create policy "Reviewers and owners can read permitted applications"
     exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'business_owner')
     or exists (
       select 1 from public.reviewer_assignments ra
-      where ra.application_id = id and ra.reviewer_id = (select auth.uid()) and ra.active
+      where ra.application_id = applications.id and ra.reviewer_id = (select auth.uid()) and ra.active
     )
   );
 
@@ -107,7 +107,7 @@ create policy "Assigned reviewers can read their pinned rubrics"
     exists (
       select 1 from public.applications a
       join public.reviewer_assignments ra on ra.application_id = a.id and ra.active
-      where a.rubric_version_id = id and ra.reviewer_id = (select auth.uid())
+      where a.rubric_version_id = rubric_versions.id and ra.reviewer_id = (select auth.uid())
     )
   );
 
@@ -117,7 +117,7 @@ create policy "Assigned reviewers can read pinned scoring criteria"
     exists (
       select 1 from public.applications a
       join public.reviewer_assignments ra on ra.application_id = a.id and ra.active
-      where a.rubric_version_id = rubric_version_id and ra.reviewer_id = (select auth.uid())
+      where a.rubric_version_id = scoring_criteria.rubric_version_id and ra.reviewer_id = (select auth.uid())
     )
   );
 
@@ -127,7 +127,7 @@ create policy "Assigned reviewers can read pinned score thresholds"
     exists (
       select 1 from public.applications a
       join public.reviewer_assignments ra on ra.application_id = a.id and ra.active
-      where a.rubric_version_id = rubric_version_id and ra.reviewer_id = (select auth.uid())
+      where a.rubric_version_id = score_thresholds.rubric_version_id and ra.reviewer_id = (select auth.uid())
     )
   );
 

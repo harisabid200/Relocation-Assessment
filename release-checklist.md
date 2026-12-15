@@ -1,6 +1,16 @@
 # Release Checklist
 
-**Status:** Not ready — implementation has not started in this workspace.
+**Status:** Deployment configured; release is not approved. End-to-end behavior, security, and product sign-off remain incomplete.
+
+## Production deployment record
+
+- [x] Vercel production deployment reports `READY` at `https://relocation-assessment-platform.vercel.app`.
+- [x] Public checks returned HTTP 200 for `/`, `/login`, and `/update-password`.
+- [x] Production frontend environment contains the Supabase URL and publishable key; no service-role key is used in the browser.
+- [x] Supabase Auth Site URL points to the production domain; signup confirmation and password reset redirect URLs are allowlisted.
+- [x] Supabase migrations `202612150001` through `202612150006` are recorded on the production project.
+- [ ] Exercise signup, login, password reset, database-backed customer/reviewer/owner flows, and authorization with controlled test accounts.
+- [ ] Review the Vercel build output and resolve the reported JavaScript chunk size warning if required by the performance target.
 
 ## Requirements and scope
 
@@ -18,7 +28,7 @@
 - [ ] Email/password auth, password reset, invitation flow, fixed roles, and server-side authorization are verified.
 - [ ] Customers can create multiple applications, upload evidence, track status, and view only their own records/released reports.
 - [ ] Reviewers can choose AI-assisted or manual assessment, enter complete structured fields in manual mode, request information, and release reports only after human approval.
-- [ ] Business Owners can version scoring rubrics, activate only valid 0–10 rubrics with active weights totaling 100%, manage appropriate users, and view accurate operational KPIs.
+- [ ] Business Owners can version scoring rubrics, activate only valid 0â€“10 rubrics with active weights totaling 100%, manage appropriate users, and view accurate operational KPIs.
 - [ ] Applications pin the active rubric version when submitted, and submission is blocked until a valid rubric is active.
 - [ ] AI checks documents and explores official pathway sources globally; findings are evidence-linked, show source dates and coverage gaps, are labeled as assistance, and cannot approve/release a report.
 - [ ] Reports contain final score, recommendations from three distinct countries, pathway details, and rationales.
