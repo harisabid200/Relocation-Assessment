@@ -1,0 +1,96 @@
+# System Design
+
+**Status:** Inception draft updated with owner decisions: Supabase, React + TypeScript, global country scope, three distinct destination countries, dual AI/manual assessment, simulated payment, and GitHub repository. AI provider, design accent, deployment, and data/source operations remain open.
+
+## 1. Product architecture
+
+Use a responsive web application with three role-aware work areas. Keep the v1 implementation as a small modular application rather than separate microservices. Supabase is the specified backend; its Auth, PostgreSQL, and private Storage capabilities are the proposed backend building blocks. Scoring, simulated payment state changes, pathway research, and AI requests must run through trusted server-side code (for example, Supabase Edge Functions), not privileged browser code.
+
+```text
+Customer / Reviewer / Business Owner web UI
+                    |
+       Supabase Auth + trusted functions
+          /             |              \
+   PostgreSQL       Private Storage    AI provider + official-source retrieval
+```
+
+## 2. Minimum logical modules
+
+1. **Identity and access:** authentication, fixed roles, invitations, authorization.
+2. **Customer applications:** profile, multiple applications, document uploads, payment status, customer status/report views.
+3. **Assessment:** reviewer queue, rubric scoring, AI document checks and pathway exploration, info requests, approval and report release.
+4. **Business Owner controls and dashboards:** rubric management/versioning, account management, operational KPIs.
+
+Dashboard screens belong to each role workflow; scoring and AI support belong to the assessment module.
+
+## 3. Technology choices
+
+- **Backend:** Supabase (owner-specified): Auth, PostgreSQL, private Storage, and trusted server-side functions as needed.
+- **Frontend:** React + TypeScript SPA with role-based routes.
+- **Payments:** in-app simulation only; no payment gateway or real money movement.
+- **AI provider:** not selected. Use an adapter/API boundary so provider configuration can be replaced without changing application workflow.
+- **Development method:** AWS AI-DLC (Inception, Construction, Operations) with owner validation gates. This describes the development lifecycle; it does not replace Supabase as the app backend.
+- **Visual direction:** use the linked frontend-design skill and a two-tone palette with white plus one complementary color; pink and purple tones are excluded. The second color, anchor, and visual differentiator remain open.
+
+## 4. Core data model (logical)
+
+Adapt the reference data model to Supabase Auth and Postgres. Auth-managed identities should not store duplicate plaintext passwords in application tables.
+
+- **Profile/User:** `id` references Supabase Auth user; email/display name; one fixed role; active flag; creation time.
+- **Application:** `id`, `customer_id`, status (`draft`, `submitted`, `in_review`, `info_requested`, `completed`), structured profile (age/personal details, education, work history, language, family/dependants, budget/currency, destination preferences, timeline), pinned rubric version, timestamps.
+- **Document:** `id`, `application_id`, private Storage object key, document type, upload metadata, extraction/check status, timestamps.
+- **PaymentSimulation:** `id`, `application_id`, display amount/currency, status (`unpaid`, `simulated_paid`), actor, timestamp. Records must clearly indicate that no real charge occurred.
+- **RubricVersion:** `id`, version number, active flag, creator, creation time.
+- **ScoringCriterion:** rubric version, name, description, weight, maximum points, active state.
+- **Assessment:** `id`, application, reviewer, mode (`ai_assisted` or `manual`), computed/final score, criterion scores, evidence notes, override justification, three distinct destination countries, pathway details and rationales, rubric version, status, release timestamp.
+- **AIReview/DraftReport:** application, requester, provider/model identifier, document findings, candidate pathways, source references, draft content, timestamps, review/discard state. Preserve the difference between extracted facts, AI inference, and human-confirmed facts.
+- **OfficialSource/PathwayEvidence:** country, pathway, official source URL, source type, retrieval/last-checked time, effective date if available, extracted requirement, supporting text/reference, and coverage/confidence state.
+- **AuditLog:** actor, entity, action, before/after values, timestamp.
+
+The exact schema, indexes, retention, and deletion behavior require review before migrations.
+
+## 5. Main workflow and state rules
+
+1. Customer creates a draft application and uploads evidence to private storage.
+2. Customer uses the clearly labeled simulated payment action; no actual payment method is charged. The application records this as a simulation, not verified revenue.
+3. Submitted applications enter the reviewer queue. The reviewer chooses AI-assisted or manual assessment.
+4. In AI mode, the provider adapter calls the selected model to check evidence and research pathways across all countries using official sources. Each result carries references and uncertainty. Global scope is an intended search universe, not a claim that every country's current rules are indexed or covered.
+5. In manual mode, the reviewer enters rubric criterion scores, evidence notes, final score, three distinct destination countries, selected pathways, and rationales. Both modes produce an editable report draft.
+6. Reviewer validates evidence/findings and score, may override with a reason, and may ask the customer for more information.
+7. Reviewer approves and explicitly releases the final result. Only then does the application become `completed` and the report become customer-visible.
+
+## 6. Security and access design
+
+- Enable Supabase Row Level Security on customer, application, document metadata, payment, and report tables.
+- A customer may read/update only their own draft or info-requested application and may read only their own released report.
+- Reviewers may access only applications permitted by the approved assignment/queue policy; Business Owners have global operational read access and rubric/user-management permissions as specified.
+- Never expose service-role credentials in the browser. Use trusted functions for privileged operations, simulated-payment status changes, AI calls, report release, and audit writes.
+- Store documents in a private bucket and issue short-lived authorized links; never use publicly listable document URLs.
+- Record audit events for scoring, overrides, status changes, rubric activation, account changes, and release.
+- Treat uploaded content as untrusted input. AI prompts and extraction must resist instructions embedded inside documents; document content is evidence, not agent instructions.
+- Agree on privacy notice, consent, data minimization, retention, deletion, and AI provider processing terms before real customer data is used.
+
+## 7. Scoring and pathway exploration
+
+The scoring engine loads the active or application-pinned rubric, maps profile evidence to criterion subscores, applies configured weights, and returns a computed score. The AI research workflow searches official sources across all countries for pathways relevant to the profile. The results must mark each criterion as supported, unmet, uncertain, or not found, with source links and retrieval dates. Missing source coverage is not equivalent to ineligibility. Rank qualifying pathway options, then select recommendations from three distinct countries; explain the selected pathway and rationale for each. The manual workflow captures equivalent structured reviewer fields. The owner-configured weights, source freshness policy, score scale, thresholds, and tie-breaking rules still require definition.
+
+## 8. External interfaces
+
+The reference docs propose these API operations; implement them using approved Supabase client access and/or trusted functions:
+
+- Auth: signup, login, password reset.
+- Dashboard: role-aware summary.
+- Applications: create/edit draft, submit after payment, list own/authorized records, detail, request-info/resubmit.
+- Documents: upload, metadata, authorized view, extraction/check status.
+- Simulated payment: record a clearly labeled simulated-paid action without a gateway or actual money movement.
+- Assessments: compute score, save manual or AI-assisted assessment, save reviewer override, release report.
+- AI provider adapter: document checks and official-source pathway research; provider/model can be swapped by configuration.
+- Rubric and users: owner-only versioned rubric management and invited account management.
+
+## 9. Decisions pending
+
+- Global official-source coverage, allowed source classes, freshness/monitoring policy, and behavior when no reliable source is found.
+- AI model/provider and allowed inputs, extraction method, and provider-specific data handling.
+- Accent color, design anchor, and differentiator for the white two-tone palette.
+- Hosting/deployment and CI/CD target.
+- File limits/scanning, privacy/retention, audit retention, availability, and performance targets.

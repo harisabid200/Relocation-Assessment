@@ -1,0 +1,37 @@
+# Test Results
+
+**Current workspace status:** No implementation has been inspected or tested in this workspace. All verification below is **Not Run here**.
+
+## Imported reference test record
+
+The supplied `test-results.md` records these scenarios and marks them as passed, except password reset, which is marked Not Run pending email sandbox credentials. These are historical claims from the reference documentation, not independently verified results for this workspace. Some imported payment tests assume a real gateway/webhook and are superseded by the selected simulated-payment scope.
+
+| Area | Imported scenario coverage | Source document's reported status |
+|---|---|---|
+| Auth/RBAC (`T-AUTH-01`–`07`) | Signup, duplicate email, login success/failure, privileged-role signup protection, role denial, password reset | 6 Pass; 1 Not Run |
+| Customer (`T-CUST-01`–`09`) | Create and multiple applications, invalid upload, payment gating/webhook, edit lock/reopen, report visibility before/after release | 9 Pass (payment webhook cases superseded) |
+| Business Owner (`T-OWN-01`–`05`) | Criteria CRUD, rubric versioning, reviewer invite, dashboard accuracy, owner-only configuration | 5 Pass |
+| Reviewer (`T-REV-01`–`07`) | Queue visibility, scoring, override justification/audit, release, info request, audit events | 7 Pass |
+| AI (`T-AI-01`–`04`) | Explicit trigger, draft storage/label, no direct release, graceful provider failure | 4 Pass (historical provider-specific claims unverified) |
+| Non-functional (`T-NFR-01`–`05`) | Password storage, signed document access, load target, responsive viewport, HTTPS/encryption | 5 Pass |
+
+**Source discrepancy:** the source summary says 30 cases (28 Pass, 1 Not Run), while its detailed tables contain 37 cases (36 marked Pass, 1 Not Run). Reconcile against actual test evidence before using these results for sign-off. The source mentions a k6 load test and staging configuration checks but provides no attached logs/evidence in the Markdown.
+
+## Verification to execute against this implementation
+
+- [ ] Auth, password reset, role assignment, and server-side authorization denials.
+- [ ] Multi-application customer isolation and draft/edit/resubmit lifecycle.
+- [ ] Private document upload, unsupported-file rejection, and authorized access only.
+- [ ] Simulated payment action records a clearly labeled simulated-paid state, unlocks submission, and causes no real charge.
+- [ ] Rubric versioning and score calculation correctness.
+- [ ] Reviewer queue, score override justification, audit trail, request-info, and release gate.
+- [ ] Manual assessment fields produce a report draft with three distinct countries and pathways.
+- [ ] AI document checks, global source-backed pathway exploration, three distinct country recommendations, draft labeling, provider failure, provider replacement boundary, and human approval.
+- [ ] Dashboard aggregates and responsive behavior.
+- [ ] Agreed performance, security, and data-protection requirements.
+
+## Execution log
+
+| Date | Build / unit | Check | Result | Evidence / notes |
+|---|---|---|---|---|
+| — | — | — | Not Run | Implementation has not started in this workspace. |

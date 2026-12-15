@@ -1,0 +1,146 @@
+# Software Requirements Specification (SRS)
+
+**Status:** Inception draft. The downloaded project Markdown provides the detailed requirements baseline. Owner decisions recorded: global country scope, three distinct destination countries, simulated payment, AI-assisted and manual assessment modes, React + TypeScript, and GitHub repository `harisabid200/Relocation-Assessment`. AI provider, accent color, and deployment details remain open. The separate source SRS document is present in the reference folder but has not been independently reviewed here.
+
+## 1. Business Requirements Document (BRD)
+
+### 1.1 Problem and business need
+
+Customers need a consistent, explainable assessment of relocation options based on their circumstances and evidence. Manual consulting is slow and difficult to scale or audit. Reviewers need a single workspace to inspect submissions and verify recommendations; the Business Owner needs configurable scoring and visibility into workload and outcomes.
+
+### 1.2 Business goals
+
+- Provide a paid, guided assessment service that recommends the three best relocation destinations for a customer's profile.
+- Collect profile information and supporting evidence and track each application through payment, review, and report release.
+- Calculate scores from a Business Owner-configured rubric and retain the rubric version used.
+- Use an AI agent to check submitted documents and explore possible pathways as reviewer assistance.
+- Require an authorized human Reviewer/Assessor to validate and release all final reports.
+
+### 1.3 Roles and permissions
+
+| Capability | Customer | Reviewer / Assessor | Business Owner |
+|---|---|---|---|
+| Sign up / log in | Self signup | Invited by owner | Invited/seeded by owner |
+| Submit application and documents | Own applications | No | No |
+| Pay for assessment | Own applications | No | View payment reporting |
+| View applications/status | Own only | Assigned/queued | Global read-only |
+| Assess, score, request info | No | Yes | No |
+| Request AI document/pathway analysis or draft | No | Yes | No |
+| Approve and release report | No | Yes | No |
+| Configure scoring rubric | No | No | Yes |
+| Manage reviewer/owner users | No | No | Yes |
+| Role-specific dashboard | Own applications | Own queue/throughput | Global KPIs |
+
+### 1.4 Scope and constraints
+
+**In scope:** web application; email/password auth; fixed roles; multiple customer applications; profile and document submission; simulated per-application payment; reviewer queue; AI-assisted and manual assessment modes; scoring configuration; three distinct recommended destination countries with a pathway and rationale for each; AI document checks and globally scoped pathway exploration using official sources; reviewer approval and report release; role-specific dashboards; user management for the owner.
+
+**Out of scope:** filing immigration/visa paperwork, government system integrations, legal advice or guaranteed outcomes, real payment processing, and native mobile apps.
+
+**Constraints:** Supabase is the specified backend. React + TypeScript is selected for the frontend. Payment is a simulation and must not represent a real charge. AI integration must use a replaceable provider API boundary. Global country scope does not imply complete or current data for every country; recommendations need traceable official sources and must show unsupported/uncertain coverage. AI output is assistive; no AI-only score or report may be released.
+
+## 2. Functional Requirements Document (FRD)
+
+### FR-1 Authentication and roles
+
+- **FR-1.1** Users can sign up and log in with email and password; passwords are handled by the authentication provider and never stored in plaintext by the application.
+- **FR-1.2** Each account has exactly one role: `customer`, `reviewer`, or `business_owner`.
+- **FR-1.3** Customers self-register. Reviewer and Business Owner accounts are invited/created by an authorized Business Owner; public signup cannot assign privileged roles.
+- **FR-1.4** Users can reset a password through a one-time email link.
+- **FR-1.5** Every role-sensitive operation enforces authorization server-side, not only by hiding UI.
+
+### FR-2 Customer applications and documents
+
+- **FR-2.1** A customer can create multiple applications, each independently tracked and associated with that customer.
+- **FR-2.2** An application captures age/personal details, education and credentials, work history, languages, family/dependants, budget with currency, destination preferences, and relocation timeline. The UI may use structured options with an `unknown` response where appropriate.
+- **FR-2.3** The customer can upload supporting documents. The source baseline proposes PDF/JPG/PNG and size limits; exact limits and any scanning service are open decisions.
+- **FR-2.4** A customer may edit a `draft` application. Submitted data is locked unless a reviewer requests more information (`info_requested`), at which point the customer may edit and resubmit.
+- **FR-2.5** Customers can view only their own applications, statuses, and released reports.
+
+### FR-3 Simulated payment
+
+- **FR-3.1** A customer can choose a simulated payment action for an application; the simulation marks the application paid without charging a payment method or contacting a payment gateway.
+- **FR-3.2** Simulated payment confirmation transitions the application from `draft` to `submitted`.
+- **FR-3.3** The UI must label payment as simulated and must not imply that real funds were transferred.
+- **FR-3.4** A future real gateway is outside the current implementation scope.
+
+### FR-4 Reviewer assessment and report release
+
+- **FR-4.1** Reviewers see a sortable/filterable queue of submitted or resubmitted applications and can open their permitted application details.
+- **FR-4.2** Reviewers can inspect profile data and supporting documents using access-controlled links.
+- **FR-4.3** The reviewer can choose AI-assisted assessment or manual assessment for an application.
+- **FR-4.4** In manual mode, the reviewer can enter criterion-level scores, evidence notes, final score, three distinct destination countries, one or more pathway details per country, and a rationale for each recommendation. The system generates a report draft from those fields.
+- **FR-4.5** In AI-assisted mode, the reviewer can request document/pathway analysis and a report draft; the reviewer can edit all generated fields before approval.
+- **FR-4.6** Both modes use the active or application-pinned rubric and record reviewer identity, rubric version, and assessment mode.
+- **FR-4.7** A reviewer may override a computed score only with a required justification note; the change is auditable.
+- **FR-4.8** A reviewer can request more information, setting status to `info_requested` and returning the application to the customer.
+- **FR-4.9** A reviewer can approve and release the final report. Only an authorized reviewer action can set status to `completed` and expose the report to that customer.
+- **FR-4.10** The report contains the final score, recommendations from three distinct destination countries, pathway details, rationale, and relevant research references.
+
+### FR-5 AI document and pathway agent
+
+- **FR-5.1** The AI mode is one of two supported assessment modes; manual assessment remains available if the AI provider is unavailable or not configured.
+- **FR-5.2** The agent checks submitted documents and compares relevant extracted information with the customer profile, identifying missing evidence, inconsistencies, and items for human follow-up. It must distinguish a content/consistency check from proof of document authenticity.
+- **FR-5.3** The agent explores pathways across all countries using approved official sources and returns candidates with explanations, evidence used, source references, and uncertainty/coverage limitations. A country may be recommended only when available source evidence supports the relevant requirements; missing coverage must be shown as unknown, not as ineligibility.
+- **FR-5.4** The agent may prepare a clearly labeled draft narrative/report for the reviewer to edit. If a suggested score is produced, it is advisory and must not replace rubric calculation or reviewer decision.
+- **FR-5.5** AI output is stored with application, requester, timestamp, provider/model identifier, and source references. A provider adapter/API boundary allows changing AI providers without changing the assessment workflow. The AI cannot approve, release, or directly set an application to `completed`.
+- **FR-5.6** If AI processing fails, the reviewer receives a clear error and can switch to manual assessment.
+
+### FR-6 Business Owner rubric and user management
+
+- **FR-6.1** The Business Owner can create, edit, and deactivate scoring criteria with name, description, weight, and maximum points.
+- **FR-6.2** The Business Owner can define score thresholds/outcome bands.
+- **FR-6.3** Rubrics are versioned. An assessment retains the version under which it was scored; new assessments use the latest active version.
+- **FR-6.4** The Business Owner can invite and deactivate Reviewer/Business Owner accounts.
+
+### FR-7 Dashboards
+
+- **FR-7.1 Customer:** own applications, statuses, and released reports.
+- **FR-7.2 Reviewer:** pending/in-progress/completed-by-me counts, queue shortcut, and assigned workload.
+- **FR-7.3 Business Owner:** submitted/in-review/completed counts, simulated payment totals (clearly not revenue collected), average turnaround, reviewer workload, and scoring configuration shortcut.
+- **FR-7.4** Dashboard data is role-scoped and calculated from persisted application/payment/assessment records.
+
+### FR-8 Application status lifecycle
+
+```text
+draft --simulated payment--> submitted --> in_review
+in_review --> info_requested --> resubmitted --> in_review
+in_review --reviewer releases report--> completed
+```
+
+## 3. Acceptance criteria
+
+- **AC-01:** A customer can register, log in, and reset a password; public registration cannot create reviewer or owner roles.
+- **AC-02:** Role-sensitive requests from unauthorized roles are denied server-side.
+- **AC-03:** A customer can create two independent applications and cannot view another customer's application or documents.
+- **AC-04:** A customer can save a draft, add profile data and supporting documents, and view status updates.
+- **AC-05:** An application cannot be submitted until the customer uses the clearly labeled simulated payment action; the action records simulated paid status and unlocks submission without charging funds or calling a gateway.
+- **AC-06:** Submitted applications cannot be edited until a reviewer requests information; the customer can edit and resubmit after that request.
+- **AC-07:** An authorized reviewer can choose AI-assisted or manual mode. Manual mode accepts criterion scores, evidence notes, final score, three distinct countries, pathways, and rationales, then generates a report draft.
+- **AC-08:** A score override without justification is rejected; an override with justification records actor, timestamp, and before/after values.
+- **AC-09:** AI-assisted mode reports document/profile gaps and possible pathways across countries with citations/evidence, marks uncertainty and source coverage, and produces an editable draft.
+- **AC-10:** AI failure does not prevent manual assessment; the workflow can switch modes; AI output cannot approve or release a report.
+- **AC-11:** The reviewer can request information and the status returns to the customer; resubmission returns it to the review queue.
+- **AC-12:** A report is hidden from the customer until reviewer release; release makes the score, recommendations from three distinct countries, pathway details, rationale, and sources visible to that customer and sets `completed`.
+- **AC-13:** Rubric edits create a new version; in-progress assessments retain their pinned version and new assessments use the approved active version.
+- **AC-14:** Owner dashboard aggregates match persisted application states and payment records for the defined reporting scope.
+- **AC-15:** No workflow files or submits an immigration application to a government authority.
+
+## 4. Non-functional requirements
+
+- **NFR-1 Security:** role checks and record ownership are enforced by trusted backend policies/logic; passwords and secrets are not exposed in application logs or repository files.
+- **NFR-2 Documents:** evidence is stored privately; access is limited to authorized users and uses short-lived signed URLs or equivalent controls.
+- **NFR-3 Auditability:** score changes, status changes, rubric versions, and report releases record actor, timestamp, and before/after values where relevant.
+- **NFR-4 Performance:** the source target is under two seconds for core dashboard, queue, and detail views under expected v1 load (about hundreds of concurrent users); confirm target and test conditions.
+- **NFR-5 Usability:** responsive desktop and mobile-width web experience.
+- **NFR-6 Data protection:** HTTPS and encryption at rest for PII/documents; retention, deletion, consent/privacy notice, and jurisdiction requirements need owner decisions.
+- **NFR-7 AI human oversight:** AI findings never serve as the sole basis for a released report, and outputs are attributable and reviewable.
+
+## 5. Open decisions to resolve before affected construction
+
+1. How global official-source coverage is represented, monitored, refreshed, and bounded; which source classes are approved.
+2. AI provider/model and document extraction method; provider adapter interface remains required.
+3. Accent color and design anchor/differentiator under the white two-tone palette constraint.
+4. File size/types and malware scanning approach.
+5. Retention, deletion, privacy/consent, and audit retention requirements.
+6. Deployment target and runtime/monitoring requirements.

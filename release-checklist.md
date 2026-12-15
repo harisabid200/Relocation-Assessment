@@ -1,0 +1,41 @@
+# Release Checklist
+
+**Status:** Not ready — implementation has not started in this workspace.
+
+## Requirements and scope
+
+- [ ] BRD, FRD, acceptance criteria, and Supabase design reviewed and approved.
+- [ ] Global country/pathway search coverage, approved official source classes, and freshness behavior are documented; unknown coverage is not presented as ineligibility.
+- [ ] Payment is clearly simulated, makes no real charge, and is not represented as gateway-confirmed or actual revenue.
+- [ ] AI provider, model, document processing, data handling, source access, and replacement API boundary are approved.
+- [ ] Product language makes clear that recommendations are not legal advice or guaranteed outcomes and that the product does not file applications.
+
+## Application behavior
+
+- [ ] Email/password auth, password reset, invitation flow, fixed roles, and server-side authorization are verified.
+- [ ] Customers can create multiple applications, upload evidence, track status, and view only their own records/released reports.
+- [ ] Reviewers can choose AI-assisted or manual assessment, enter complete structured fields in manual mode, request information, and release reports only after human approval.
+- [ ] Business Owners can version scoring rubrics, manage appropriate users, and view accurate operational KPIs.
+- [ ] AI checks documents and explores official pathway sources globally; findings are evidence-linked, show source dates and coverage gaps, are labeled as assistance, and cannot approve/release a report.
+- [ ] Reports contain final score, recommendations from three distinct countries, pathway details, and rationales.
+
+## Security, data, and operations
+
+- [ ] Supabase Row Level Security and private Storage policies reviewed and verified for each role.
+- [ ] Service-role secrets and AI credentials are held outside source control and browser code.
+- [ ] Document links are private and short-lived; upload types/size and scanning behavior are documented.
+- [ ] Audit records cover score changes, status changes, rubric activation, user changes, and report release.
+- [ ] Privacy/consent, retention/deletion, encryption, backup, and data-residency requirements are approved.
+- [ ] Deployment environments, monitoring/alerts, rollback, support owner, and incident process are documented.
+
+## Verification and documentation
+
+- [ ] Approved acceptance criteria have been verified; real results and evidence are recorded in `test-results.md`.
+- [ ] Imported historical test claims have been reconciled against evidence; do not use unverified source statuses as release evidence.
+- [ ] Regression, security/RLS, payment, AI-failure, responsive, and performance checks are complete.
+- [ ] `intent.md`, `specs.md`, `design.md`, `tasks.md`, `test-results.md`, and `AGENTS.md` match the as-built product.
+- [ ] Setup/run instructions and the formal SRS are available with the repository.
+- [ ] Git remote, release version, deployment target, and rollback owner are confirmed.
+- [ ] Product/Project Lead and Business Owner have approved the release candidate.
+
+**Release approved by:** _______________________  **Date:** _______________
