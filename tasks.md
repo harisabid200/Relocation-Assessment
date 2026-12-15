@@ -1,6 +1,6 @@
 # Tasks and AI-DLC Units
 
-**Status:** Inception artifacts imported and reconciled; construction has not started.
+**Status:** Inception artifacts imported and reconciled; Construction unit 1 (foundation and Supabase setup) is complete. Awaiting owner review before unit 2.
 
 The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–5 person team. Treat the durations and role assignments as planning examples until the team confirms them. Work one small unit at a time; obtain owner validation at the Inception gate and review the outcome of each unit before starting the next.
 
@@ -24,7 +24,7 @@ The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–
 
 ## Construction — proposed units (one at a time)
 
-1. [ ] **Foundation and Supabase setup:** application shell, environment configuration, schema/migrations, local setup instructions.
+1. [x] **Foundation and Supabase setup:** application shell, environment configuration, initial profile/role migration, local setup instructions. Production build completed; no behavioral tests run.
 2. [ ] **Identity and access:** customer signup/login/password reset, owner invitations, roles, RLS and route guards; include denial cases.
 3. [ ] **Customer applications and evidence:** multi-step draft submission, selected structured profile fields, private uploads, own-application list, status tracking.
 4. [ ] **Simulated payment:** fixed-fee action with no provider integration or real charge; label the flow as a demo simulation.

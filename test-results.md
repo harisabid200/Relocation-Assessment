@@ -1,6 +1,6 @@
 # Test Results
 
-**Current workspace status:** No implementation has been inspected or tested in this workspace. All verification below is **Not Run here**.
+**Current workspace status:** The foundation shell, Supabase client boundary, and initial profile migration are implemented. No behavioral tests have been run; the remaining verification below is **Not Run here** unless an execution log entry says otherwise.
 
 ## Imported reference test record
 
@@ -36,6 +36,6 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 
 | Date | Build / unit | Check | Result | Evidence / notes |
 |---|---|---|---|---|
-| — | — | — | Not Run | Implementation has not started in this workspace. |
+| 2026-12-15 | Foundation / Supabase setup | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 60 modules transformed. This is a build check, not a behavioral test. No Supabase project credentials were configured; database migration has not been applied to a live project. |
 
 **Planned synthetic fixture pack:** To be generated after development of the relevant flows. Planned cases: coherent profile/evidence; missing required evidence; conflicting profile and document details. No fixture files have been generated yet.
