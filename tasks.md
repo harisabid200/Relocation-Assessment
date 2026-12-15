@@ -12,12 +12,13 @@ The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–
 - [x] Confirm all countries are in scope and top-three recommendations must come from three distinct countries.
 - [x] Confirm official sources are required for customer-facing pathway recommendations.
 - [x] Confirm payment is simulated only; no gateway or real charge is required.
+- [x] Confirm simulated payment currency is PKR; fee amount remains unresolved.
 - [x] Confirm both AI-assisted and manual assessment modes; provider must be replaceable behind an API boundary.
 - [x] Confirm React + TypeScript, Swiss anchor, white/deep-blue palette, and visible grid motif.
 - [x] Select DeepSeek for the prototype with an API adapter that supports later provider replacement.
 - [ ] Define accepted official government source types, global coverage/freshness tracking, and behavior for unsupported countries/pathways.
 - [ ] Review DeepSeek data processing/retention/location/consent before any real customer data; use synthetic data until approved.
-- [ ] Confirm hosting/deployment target, document extraction approach, and fixed fee/currency.
+- [ ] Confirm hosting/deployment target, document extraction approach, and fixed fee amount in PKR.
 - [ ] Confirm file limits/scanning, privacy/retention, and operational targets.
 - [ ] Owner/team review and approve `intent.md`, `specs.md`, and `design.md` before construction.
 
@@ -32,6 +33,8 @@ The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–
 7. [ ] **AI document and pathway agent:** extraction/check findings, official-source pathway search across countries with references/coverage notes, provider adapter, reviewer-visible draft and human approval controls.
 8. [ ] **Role dashboards:** customer, reviewer, and Business Owner views and accurate aggregate KPIs.
 9. [ ] **Hardening and release preparation:** regression against approved acceptance criteria, security review, staging verification, and completed release checklist.
+
+**Post-development test data:** After the relevant upload and assessment flows are implemented, generate a small, clearly synthetic test pack for exercising document checks and pathway matching. Include a coherent profile, a missing-evidence case, and a case with conflicting profile/document details. Mark every generated artifact `SAMPLE / NOT OFFICIAL`; use fictional data and no real identities, official logos, or government-issued document templates. Record the files and scenarios in `test-results.md`. These fixtures are for test environments only.
 
 The owner may reorder units after architecture approval. Do not begin a dependent unit while its open decisions remain unresolved.
 

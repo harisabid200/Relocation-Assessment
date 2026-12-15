@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS)
 
-**Status:** Inception draft. The downloaded project Markdown provides the detailed requirements baseline. Owner decisions recorded: all-country pathway discovery with official sources for customer-facing recommendations, three distinct destination countries, fixed-fee simulated payment, AI-assisted and manual assessment modes, React + TypeScript, Swiss white/deep-blue visual direction, DeepSeek for the prototype behind a replaceable adapter, and GitHub repository `harisabid200/Relocation-Assessment`. AI data handling, payment amount/currency, and deployment remain open. The separate source SRS document is present in the reference folder but has not been independently reviewed here.
+**Status:** Inception draft. The downloaded project Markdown provides the detailed requirements baseline. Owner decisions recorded: all-country pathway discovery with official sources for customer-facing recommendations, three distinct destination countries, fixed-fee simulated payment in PKR, AI-assisted and manual assessment modes, React + TypeScript, Swiss white/deep-blue visual direction, DeepSeek for the prototype behind a replaceable adapter, and GitHub repository `harisabid200/Relocation-Assessment`. AI data handling, payment amount, and deployment remain open. The separate source SRS document is present in the reference folder but has not been independently reviewed here.
 
 ## 1. Business Requirements Document (BRD)
 
@@ -37,7 +37,7 @@ Customers need a consistent, explainable assessment of relocation options based 
 
 **Out of scope:** filing immigration/visa paperwork, government system integrations, legal advice or guaranteed outcomes, real payment processing, and native mobile apps.
 
-**Constraints:** Supabase is the specified backend. React + TypeScript is selected for the frontend. The Swiss visual anchor uses a white surface, deep-blue accent, and visible grid. Payment is a fixed-fee simulation with no real gateway; fee amount/currency remain open. DeepSeek is the prototype AI provider behind a replaceable API adapter. Do not send real customer documents or sensitive profile data to an AI provider until data processing, retention, location, and consent have been reviewed. Global country scope does not imply complete or current data for every country; customer-facing recommendations use official government sources and must show unsupported/uncertain coverage. AI output is assistive; no AI-only score or report may be released.
+**Constraints:** Supabase is the specified backend. React + TypeScript is selected for the frontend. The Swiss visual anchor uses a white surface, deep-blue accent, and visible grid. Payment is a fixed-fee simulation in PKR with no real gateway; fee amount remains open. DeepSeek is the prototype AI provider behind a replaceable API adapter. Do not send real customer documents or sensitive profile data to an AI provider until data processing, retention, location, and consent have been reviewed. Global country scope does not imply complete or current data for every country; customer-facing recommendations use official government sources and must show unsupported/uncertain coverage. AI output is assistive; no AI-only score or report may be released.
 
 ## 2. Functional Requirements Document (FRD)
 
@@ -59,7 +59,7 @@ Customers need a consistent, explainable assessment of relocation options based 
 
 ### FR-3 Simulated payment
 
-- **FR-3.1** A customer can choose the `Pay` action for an application at a fixed configured fee within a clearly labeled demo/simulation flow; the simulation records payment completion without contacting a payment gateway. Fee amount/currency remain open.
+- **FR-3.1** A customer can choose the `Pay` action for an application at a fixed configured fee displayed in PKR within a clearly labeled demo/simulation flow; the simulation records payment completion without contacting a payment gateway. The fee amount remains open.
 - **FR-3.2** Simulated payment confirmation transitions the application from `draft` to `submitted`.
 - **FR-3.3** The customer flow uses a `Pay` button inside a clearly labeled demo/simulation flow. It must not imply that a real transaction or gateway confirmation occurred; it does not need the phrase "you will not be charged."
 - **FR-3.4** A future real gateway is outside the current implementation scope.
@@ -140,7 +140,7 @@ in_review --reviewer releases report--> completed
 
 1. How global official-source coverage is represented, monitored, refreshed, and bounded; which official government source types are accepted.
 2. DeepSeek data-processing approval for real customer data (retention, storage location, permitted data, and consent); document extraction method.
-3. Fixed simulated fee amount and currency.
+3. Fixed simulated fee amount in PKR.
 4. File size/types and malware scanning approach.
 5. Retention, deletion, privacy/consent, and audit retention requirements.
 6. Deployment target and runtime/monitoring requirements.

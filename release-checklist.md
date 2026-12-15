@@ -7,6 +7,7 @@
 - [ ] BRD, FRD, acceptance criteria, and Supabase design reviewed and approved.
 - [ ] Global country/pathway search coverage, accepted official government source types, and freshness behavior are documented; unknown coverage is not presented as ineligibility.
 - [ ] Fixed-fee payment simulation makes no real charge and is accurately presented as a simulation; it is not represented as gateway-confirmed or actual revenue.
+- [ ] The configured fixed assessment fee is shown in PKR and matches the approved amount.
 - [ ] AI provider, model, document processing, data handling, source access, and replacement API boundary are approved.
 - [ ] DeepSeek data processing, retention, storage location, and consent are reviewed before real customer data is sent; prototype data is synthetic until then.
 - [ ] Product language makes clear that recommendations are not legal advice or guaranteed outcomes and that the product does not file applications.
@@ -35,6 +36,7 @@
 - [ ] Approved acceptance criteria have been verified; real results and evidence are recorded in `test-results.md`.
 - [ ] Imported historical test claims have been reconciled against evidence; do not use unverified source statuses as release evidence.
 - [ ] Regression, security/RLS, payment, AI-failure, responsive, and performance checks are complete.
+- [ ] Synthetic test fixtures are clearly labeled `SAMPLE / NOT OFFICIAL`, contain only fictional data, and cover coherent, missing-evidence, and conflicting-information cases; test artifacts are not exposed to production customers.
 - [ ] `intent.md`, `specs.md`, `design.md`, `tasks.md`, `test-results.md`, and `AGENTS.md` match the as-built product.
 - [ ] Setup/run instructions and the formal SRS are available with the repository.
 - [ ] Git remote, release version, deployment target, and rollback owner are confirmed.

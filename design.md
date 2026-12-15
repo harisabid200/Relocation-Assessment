@@ -1,6 +1,6 @@
 # System Design
 
-**Status:** Inception draft updated with owner decisions: Supabase, React + TypeScript, global country scope, three distinct destination countries, dual AI/manual assessment, simulated payment, Swiss white/deep-blue visual direction, DeepSeek prototype provider, and GitHub repository. AI data handling, payment fee details, deployment, and source operations remain open.
+**Status:** Inception draft updated with owner decisions: Supabase, React + TypeScript, global country scope, three distinct destination countries, dual AI/manual assessment, simulated payment in PKR, Swiss white/deep-blue visual direction, DeepSeek prototype provider, and GitHub repository. AI data handling, payment amount, deployment, and source operations remain open.
 
 ## 1. Product architecture
 
@@ -52,7 +52,7 @@ The exact schema, indexes, retention, and deletion behavior require review befor
 ## 5. Main workflow and state rules
 
 1. Customer creates a draft application and uploads evidence to private storage.
-2. Customer uses the simulated payment action at a fixed configured fee; no actual payment method is charged. The application records this as a simulation, not verified revenue. Fee amount remains open; customer-facing flow is labeled as a demo simulation.
+2. Customer uses the simulated payment action at a fixed configured fee in PKR; no actual payment method is charged. The application records this as a simulation, not verified revenue. Fee amount remains open; customer-facing flow is labeled as a demo simulation.
 3. Submitted applications enter the reviewer queue. The reviewer chooses AI-assisted or manual assessment.
 4. In AI mode, the provider adapter calls DeepSeek to check evidence and research pathways across all countries. Customer-facing recommendations use official government sources and carry references and uncertainty. Global scope is an intended search universe, not a claim that every country's current rules are indexed or covered.
 5. In manual mode, the reviewer enters rubric criterion scores, evidence notes, final score, three distinct destination countries, selected pathways, and rationales. Both modes produce an editable report draft.
@@ -93,6 +93,6 @@ The reference docs propose these API operations; implement them using approved S
 
 - Global official government source coverage, freshness/monitoring policy, and behavior when no reliable source is found.
 - Approval for using DeepSeek with real customer data and the data-processing/consent policy; extraction method.
-- Fixed simulated fee amount and currency.
+- Fixed simulated fee amount in PKR.
 - Hosting/deployment and CI/CD target.
 - File limits/scanning, privacy/retention, audit retention, availability, and performance targets.

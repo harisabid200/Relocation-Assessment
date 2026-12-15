@@ -28,6 +28,7 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 - [ ] Manual assessment fields produce a report draft with three distinct countries and pathways.
 - [ ] AI document checks, global source-backed pathway exploration, three distinct country recommendations, draft labeling, provider failure, provider replacement boundary, and human approval.
 - [ ] DeepSeek adapter selection, mock/provider-switch behavior, server-side key handling, and synthetic-only data restriction before privacy approval.
+- [ ] After document upload and assessment flows exist, generate and exercise fictional test fixtures: a coherent case, missing evidence, and conflicting profile/document details. Mark every artifact `SAMPLE / NOT OFFICIAL`; do not use real PII, official logos, or government document templates.
 - [ ] Dashboard aggregates and responsive behavior.
 - [ ] Agreed performance, security, and data-protection requirements.
 
@@ -36,3 +37,5 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 | Date | Build / unit | Check | Result | Evidence / notes |
 |---|---|---|---|---|
 | — | — | — | Not Run | Implementation has not started in this workspace. |
+
+**Planned synthetic fixture pack:** To be generated after development of the relevant flows. Planned cases: coherent profile/evidence; missing required evidence; conflicting profile and document details. No fixture files have been generated yet.

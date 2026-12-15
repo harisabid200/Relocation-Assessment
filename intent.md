@@ -1,6 +1,6 @@
 # Intent
 
-**Status:** Inception draft — product scope and visual choices recorded; AI data handling, simulated-payment fee details, and operational policies remain open.
+**Status:** Inception draft — product scope and visual choices recorded; AI data handling, simulated-payment fee amount, and operational policies remain open. The payment currency is confirmed as PKR.
 
 ## Why this project exists
 
@@ -39,7 +39,7 @@ People considering relocation often do not know which pathways fit their circums
 ## Open decisions
 
 - DeepSeek data-processing approval for real customer data (retention, storage location, permitted data, consent), plus document extraction approach.
-- Fixed simulated fee amount and currency; no real gateway is in scope.
+- Fixed simulated fee amount in PKR; no real gateway is in scope.
 - Global official-source coverage/freshness policy and behavior when sources are missing or ambiguous.
 - Deployment target and operational policies, including privacy, retention, uploads, and monitoring.
 - Privacy notice, retention/deletion, supported upload limits, and operational targets.
