@@ -1,6 +1,6 @@
 # Waypoint — Relocation Assessment
 
-A React + TypeScript application backed by Supabase. The current build contains the application foundation and an initial profile migration; customer, reviewer, and business-owner workflows will be implemented in the next approved units.
+A React + TypeScript application backed by Supabase. The current build includes the application foundation and customer/staff identity and access workflows; assessment workflows are under development.
 
 ## Requirements
 
@@ -16,10 +16,18 @@ A React + TypeScript application backed by Supabase. The current build contains 
 
 The publishable key is intended for browser use. Never put a Supabase service-role key, DeepSeek key, or other privileged secret in a `VITE_` variable.
 
+Configure `http://localhost:5173/**` as an allowed Auth redirect URL in Supabase while developing locally. Email confirmation and reset links rely on Supabase Auth email delivery.
+
 ## Database migration
 
-Apply `supabase/migrations/202612150001_profiles.sql` to the Supabase project using the SQL Editor. It creates the fixed role type and profile records, defaults new Auth users to `customer`, and enables row-level access policies. Privileged role provisioning will be added with the identity and access unit.
+Apply `supabase/migrations/202612150001_profiles.sql` to the Supabase project using the SQL Editor. It creates the fixed role type and profile records, defaults new Auth users to `customer`, and enables row-level access policies.
+
+To bootstrap the first Business Owner, create/invite the account in the Supabase Auth dashboard and then assign the role to that exact email in the SQL Editor: `update public.profiles set role = 'business_owner' where lower(email) = lower('owner@example.com');`. Replace the example email and verify one row was updated. After the first owner exists, use the in-app team invitation flow.
+
+Deploy `supabase/functions/invite-user` and set the `APP_SITE_URL` function secret to the application origin. The function uses Supabase's built-in `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEYS`, and `SUPABASE_SECRET_KEYS` (with fallback support for legacy key names); it verifies the caller and permits invitation only from a Business Owner. Secret keys never enter browser variables.
+
+For local function development, copy `supabase/functions/.env.example` to `supabase/functions/.env`; the Supabase CLI supplies local API keys when the local stack is running. Link the CLI to the Supabase project before deploying the function, and add the application's `/login` URL to the Auth redirect allow list.
 
 ## Current unit
 
-The landing shell and Supabase connection boundary are foundation scaffolding. Signup, login, role dashboards, applications, payments, and assessments are not implemented yet.
+Customer signup/login/password recovery, role-based route guards, and Business Owner invitations are implemented. Role dashboard features, applications, payments, and assessments are added in later units.

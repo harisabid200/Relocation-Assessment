@@ -1,0 +1,4 @@
+project_id = "relocation-assessment-platform"
+
+[functions.invite-user]
+verify_jwt = true

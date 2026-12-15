@@ -1,6 +1,6 @@
 # Test Results
 
-**Current workspace status:** The foundation shell, Supabase client boundary, and initial profile migration are implemented. No behavioral tests have been run; the remaining verification below is **Not Run here** unless an execution log entry says otherwise.
+**Current workspace status:** The application shell and Identity and Access implementation are present. No behavioral tests have been run; the remaining verification below is **Not Run here** unless an execution log entry says otherwise.
 
 ## Imported reference test record
 
@@ -37,5 +37,6 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 | Date | Build / unit | Check | Result | Evidence / notes |
 |---|---|---|---|---|
 | 2026-12-15 | Foundation / Supabase setup | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 60 modules transformed. This is a build check, not a behavioral test. No Supabase project credentials were configured; database migration has not been applied to a live project. |
+| 2026-12-15 | Identity and Access | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 70 modules transformed. No Auth provider, Edge Function, RLS denial, or email flows were exercised against a configured Supabase project. Deno is not installed, so the Edge Function was not independently type-checked. |
 
 **Planned synthetic fixture pack:** To be generated after development of the relevant flows. Planned cases: coherent profile/evidence; missing required evidence; conflicting profile and document details. No fixture files have been generated yet.

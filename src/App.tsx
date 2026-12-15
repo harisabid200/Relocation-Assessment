@@ -1,6 +1,46 @@
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router'
 import { isSupabaseConfigured } from './lib/supabase'
+import { AuthPage, ForgotPasswordPage, UpdatePasswordPage } from './auth/AuthPage'
+import { OwnerInvitePage } from './auth/OwnerInvitePage'
+import { RequireAuth, RoleHome } from './auth/RoleGate'
+import { WorkspacePage } from './auth/WorkspacePage'
+import { useAuth } from './auth/AuthContext'
 
 function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<AuthPage mode="login" />} />
+        <Route path="/signup" element={<AuthPage mode="signup" />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/update-password" element={<UpdatePasswordPage />} />
+        <Route element={<RequireAuth />}>
+          <Route path="/workspace" element={<WorkspaceRedirect />} />
+        </Route>
+        <Route element={<RequireAuth roles={['customer']} />}>
+          <Route path="/customer" element={<WorkspacePage />} />
+        </Route>
+        <Route element={<RequireAuth roles={['reviewer']} />}>
+          <Route path="/reviewer" element={<WorkspacePage />} />
+        </Route>
+        <Route element={<RequireAuth roles={['business_owner']} />}>
+          <Route path="/owner" element={<WorkspacePage />} />
+          <Route path="/owner/users" element={<OwnerInvitePage />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  )
+}
+
+function WorkspaceRedirect() {
+  const { profile } = useAuth()
+  if (!profile) return null
+  return <RoleHome role={profile.role} />
+}
+
+function LandingPage() {
   return (
     <main className="page-grid">
       <header className="topbar">
@@ -13,9 +53,12 @@ function App() {
           <span className="nav-divider" aria-hidden="true" />
           <span className="nav-label">RELOCATION ASSESSMENT</span>
         </nav>
-        <div className="connection-state">
+        <div className="landing-actions">
+          <div className="connection-state">
           <span className={isSupabaseConfigured ? 'status-dot is-connected' : 'status-dot'} />
           <span>{isSupabaseConfigured ? 'SYSTEM CONNECTED' : 'LOCAL PREVIEW'}</span>
+          </div>
+          <Link className="header-signin" to="/login">Sign in <span aria-hidden="true">↗</span></Link>
         </div>
       </header>
 
@@ -31,6 +74,7 @@ function App() {
             <span className="footnote-rule" />
             <span>Human reviewed. Evidence led.</span>
           </div>
+          <Link className="primary-button landing-cta" to="/signup">Start your assessment <span aria-hidden="true">↗</span></Link>
         </div>
 
         <aside className="route-card" aria-label="How the assessment works">
