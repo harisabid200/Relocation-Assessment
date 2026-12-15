@@ -30,7 +30,7 @@ Dashboard screens belong to each role workflow; scoring and AI support belong to
 - **Payments:** in-app simulation only; no payment gateway or real money movement.
 - **AI provider:** not selected. Use an adapter/API boundary so provider configuration can be replaced without changing application workflow.
 - **Development method:** AWS AI-DLC (Inception, Construction, Operations) with owner validation gates. This describes the development lifecycle; it does not replace Supabase as the app backend.
-- **Visual direction:** use the linked frontend-design skill and a two-tone palette with white plus one complementary color; pink and purple tones are excluded. The second color, anchor, and visual differentiator remain open.
+- **Visual direction:** use the linked frontend-design skill and a two-tone palette with white plus one dark complementary color; pink and purple tones are excluded. The exact shade, anchor, and visual differentiator remain open.
 
 ## 4. Core data model (logical)
 
@@ -52,9 +52,9 @@ The exact schema, indexes, retention, and deletion behavior require review befor
 ## 5. Main workflow and state rules
 
 1. Customer creates a draft application and uploads evidence to private storage.
-2. Customer uses the clearly labeled simulated payment action; no actual payment method is charged. The application records this as a simulation, not verified revenue.
+2. Customer uses the simulated payment action at a fixed configured fee; no actual payment method is charged. The application records this as a simulation, not verified revenue. Fee amount and truthful customer-facing wording remain open.
 3. Submitted applications enter the reviewer queue. The reviewer chooses AI-assisted or manual assessment.
-4. In AI mode, the provider adapter calls the selected model to check evidence and research pathways across all countries using official sources. Each result carries references and uncertainty. Global scope is an intended search universe, not a claim that every country's current rules are indexed or covered.
+4. In AI mode, the provider adapter calls the selected model to check evidence and research pathways across all countries. Customer-facing recommendations use official government sources and carry references and uncertainty. Global scope is an intended search universe, not a claim that every country's current rules are indexed or covered.
 5. In manual mode, the reviewer enters rubric criterion scores, evidence notes, final score, three distinct destination countries, selected pathways, and rationales. Both modes produce an editable report draft.
 6. Reviewer validates evidence/findings and score, may override with a reason, and may ask the customer for more information.
 7. Reviewer approves and explicitly releases the final result. Only then does the application become `completed` and the report become customer-visible.
@@ -72,7 +72,7 @@ The exact schema, indexes, retention, and deletion behavior require review befor
 
 ## 7. Scoring and pathway exploration
 
-The scoring engine loads the active or application-pinned rubric, maps profile evidence to criterion subscores, applies configured weights, and returns a computed score. The AI research workflow searches official sources across all countries for pathways relevant to the profile. The results must mark each criterion as supported, unmet, uncertain, or not found, with source links and retrieval dates. Missing source coverage is not equivalent to ineligibility. Rank qualifying pathway options, then select recommendations from three distinct countries; explain the selected pathway and rationale for each. The manual workflow captures equivalent structured reviewer fields. The owner-configured weights, source freshness policy, score scale, thresholds, and tie-breaking rules still require definition.
+The scoring engine loads the active or application-pinned rubric, maps profile evidence to criterion subscores, applies configured weights, and returns a computed score. The AI research workflow searches across all countries for pathways relevant to the profile and uses official government sources for customer-facing recommendations. Results mark each criterion as supported, unmet, uncertain, or not found, with source links and retrieval dates. Missing source coverage is not equivalent to ineligibility. Rank qualifying pathway options, then select recommendations from three distinct countries; explain the selected pathway and rationale for each. The manual workflow captures equivalent structured reviewer fields. The owner-configured weights, source freshness policy, score scale, thresholds, and tie-breaking rules still require definition.
 
 ## 8. External interfaces
 
@@ -89,8 +89,9 @@ The reference docs propose these API operations; implement them using approved S
 
 ## 9. Decisions pending
 
-- Global official-source coverage, allowed source classes, freshness/monitoring policy, and behavior when no reliable source is found.
+- Global official government source coverage, freshness/monitoring policy, and behavior when no reliable source is found.
 - AI model/provider and allowed inputs, extraction method, and provider-specific data handling.
-- Accent color, design anchor, and differentiator for the white two-tone palette.
+- Exact dark accent color, design anchor, and differentiator for the white two-tone palette.
+- Fixed simulated fee amount/currency and truthful customer-facing wording.
 - Hosting/deployment and CI/CD target.
 - File limits/scanning, privacy/retention, audit retention, availability, and performance targets.

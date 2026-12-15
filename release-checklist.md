@@ -5,8 +5,8 @@
 ## Requirements and scope
 
 - [ ] BRD, FRD, acceptance criteria, and Supabase design reviewed and approved.
-- [ ] Global country/pathway search coverage, approved official source classes, and freshness behavior are documented; unknown coverage is not presented as ineligibility.
-- [ ] Payment is clearly simulated, makes no real charge, and is not represented as gateway-confirmed or actual revenue.
+- [ ] Global country/pathway search coverage, accepted official government source types, and freshness behavior are documented; unknown coverage is not presented as ineligibility.
+- [ ] Fixed-fee payment simulation makes no real charge and is accurately presented as a simulation; it is not represented as gateway-confirmed or actual revenue.
 - [ ] AI provider, model, document processing, data handling, source access, and replacement API boundary are approved.
 - [ ] Product language makes clear that recommendations are not legal advice or guaranteed outcomes and that the product does not file applications.
 

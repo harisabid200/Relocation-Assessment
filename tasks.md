@@ -10,12 +10,13 @@ The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–
 - [x] Adapt architecture notes to the owner-specified Supabase backend.
 - [x] Record AI document checks and pathway exploration as a required product capability, with unresolved provider/source decisions called out.
 - [x] Confirm all countries are in scope and top-three recommendations must come from three distinct countries.
+- [x] Confirm official sources are required for customer-facing pathway recommendations.
 - [x] Confirm payment is simulated only; no gateway or real charge is required.
 - [x] Confirm both AI-assisted and manual assessment modes; provider must be replaceable behind an API boundary.
 - [x] Confirm React + TypeScript and white two-tone palette; accent color/anchor/differentiator remain open.
-- [ ] Define official source classes, global coverage/freshness tracking, and behavior for unsupported countries/pathways.
+- [ ] Define accepted official government source types, global coverage/freshness tracking, and behavior for unsupported countries/pathways.
 - [ ] Select AI provider/model and document extraction approach.
-- [ ] Confirm hosting/deployment target and visual anchor/differentiator.
+- [ ] Confirm hosting/deployment target, exact dark accent, visual anchor/differentiator, fixed fee/currency, and simulated-payment wording.
 - [ ] Confirm file limits/scanning, privacy/retention, and operational targets.
 - [ ] Owner/team review and approve `intent.md`, `specs.md`, and `design.md` before construction.
 
@@ -24,7 +25,7 @@ The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–
 1. [ ] **Foundation and Supabase setup:** application shell, environment configuration, schema/migrations, local setup instructions.
 2. [ ] **Identity and access:** customer signup/login/password reset, owner invitations, roles, RLS and route guards; include denial cases.
 3. [ ] **Customer applications and evidence:** multi-step draft submission, selected structured profile fields, private uploads, own-application list, status tracking.
-4. [ ] **Simulated payment:** clearly labeled simulated paid action with no provider integration or real charge.
+4. [ ] **Simulated payment:** fixed-fee action with no provider integration or real charge; customer-facing wording must accurately identify the simulation.
 5. [ ] **Rubric and scoring:** owner-managed rubric versions/criteria/thresholds, pinned versions, deterministic score calculation.
 6. [ ] **Reviewer workflow:** queue, detail/evidence access, score review/override reason, request-info and resubmission, report release, audit trail.
 7. [ ] **AI document and pathway agent:** extraction/check findings, official-source pathway search across countries with references/coverage notes, provider adapter, reviewer-visible draft and human approval controls.

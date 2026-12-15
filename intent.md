@@ -1,6 +1,6 @@
 # Intent
 
-**Status:** Inception draft — core product choices recorded; accent color, AI provider, and operational policies remain open.
+**Status:** Inception draft — product scope choices recorded; AI provider, simulated-payment presentation/fee details, exact dark color/anchor, and operational policies remain open.
 
 ## Why this project exists
 
@@ -38,8 +38,9 @@ People considering relocation often do not know which pathways fit their circums
 
 ## Open decisions
 
-- Countries are globally in scope. Actual pathway coverage depends on available official sources and must show coverage gaps rather than invent unsupported findings.
+- All countries are in scope for pathway discovery. Customer-facing recommendations use official government sources; actual coverage depends on sources found and must show gaps rather than invent unsupported findings.
 - AI provider/model and document extraction approach; the integration must allow provider replacement through an API boundary.
-- Frontend anchor/accent color and differentiator. React + TypeScript and a white two-tone palette are selected; pink/purple tones are excluded.
+- Exact dark accent color, frontend anchor, and differentiator. React + TypeScript and a white-plus-dark palette are selected; pink/purple tones are excluded.
+- Fixed simulated fee amount/currency and truthful customer-facing payment wording; no real gateway is in scope.
 - Deployment target, GitHub remote branch/release process, and operational policies.
 - Privacy notice, retention/deletion, supported upload limits, and operational targets.

@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS)
 
-**Status:** Inception draft. The downloaded project Markdown provides the detailed requirements baseline. Owner decisions recorded: global country scope, three distinct destination countries, simulated payment, AI-assisted and manual assessment modes, React + TypeScript, and GitHub repository `harisabid200/Relocation-Assessment`. AI provider, accent color, and deployment details remain open. The separate source SRS document is present in the reference folder but has not been independently reviewed here.
+**Status:** Inception draft. The downloaded project Markdown provides the detailed requirements baseline. Owner decisions recorded: all-country pathway discovery with official sources for customer-facing recommendations, three distinct destination countries, fixed-fee simulated payment, AI-assisted and manual assessment modes, React + TypeScript, white-plus-dark palette, and GitHub repository `harisabid200/Relocation-Assessment`. AI provider, payment presentation/fee details, exact color/anchor, and deployment remain open. The separate source SRS document is present in the reference folder but has not been independently reviewed here.
 
 ## 1. Business Requirements Document (BRD)
 
@@ -37,7 +37,7 @@ Customers need a consistent, explainable assessment of relocation options based 
 
 **Out of scope:** filing immigration/visa paperwork, government system integrations, legal advice or guaranteed outcomes, real payment processing, and native mobile apps.
 
-**Constraints:** Supabase is the specified backend. React + TypeScript is selected for the frontend. Payment is a simulation and must not represent a real charge. AI integration must use a replaceable provider API boundary. Global country scope does not imply complete or current data for every country; recommendations need traceable official sources and must show unsupported/uncertain coverage. AI output is assistive; no AI-only score or report may be released.
+**Constraints:** Supabase is the specified backend. React + TypeScript is selected for the frontend. Payment is a fixed-fee simulation with no real gateway; fee amount/currency and truthful presentation remain open. AI integration must use a replaceable provider API boundary. Global country scope does not imply complete or current data for every country; customer-facing recommendations use official government sources and must show unsupported/uncertain coverage. AI output is assistive; no AI-only score or report may be released.
 
 ## 2. Functional Requirements Document (FRD)
 
@@ -59,7 +59,7 @@ Customers need a consistent, explainable assessment of relocation options based 
 
 ### FR-3 Simulated payment
 
-- **FR-3.1** A customer can choose a simulated payment action for an application; the simulation marks the application paid without charging a payment method or contacting a payment gateway.
+- **FR-3.1** A customer can choose a simulated payment action for an application at a fixed configured fee; the simulation records payment completion without contacting a payment gateway. Fee amount/currency and customer-facing wording remain open.
 - **FR-3.2** Simulated payment confirmation transitions the application from `draft` to `submitted`.
 - **FR-3.3** The UI must label payment as simulated and must not imply that real funds were transferred.
 - **FR-3.4** A future real gateway is outside the current implementation scope.
@@ -81,7 +81,7 @@ Customers need a consistent, explainable assessment of relocation options based 
 
 - **FR-5.1** The AI mode is one of two supported assessment modes; manual assessment remains available if the AI provider is unavailable or not configured.
 - **FR-5.2** The agent checks submitted documents and compares relevant extracted information with the customer profile, identifying missing evidence, inconsistencies, and items for human follow-up. It must distinguish a content/consistency check from proof of document authenticity.
-- **FR-5.3** The agent explores pathways across all countries using approved official sources and returns candidates with explanations, evidence used, source references, and uncertainty/coverage limitations. A country may be recommended only when available source evidence supports the relevant requirements; missing coverage must be shown as unknown, not as ineligibility.
+- **FR-5.3** The agent explores pathways across all countries. Customer-facing recommendations use official government sources and return explanations, evidence, source references, and uncertainty/coverage limitations. A country may be recommended only when available source evidence supports relevant requirements; missing coverage must be shown as unknown, not as ineligibility.
 - **FR-5.4** The agent may prepare a clearly labeled draft narrative/report for the reviewer to edit. If a suggested score is produced, it is advisory and must not replace rubric calculation or reviewer decision.
 - **FR-5.5** AI output is stored with application, requester, timestamp, provider/model identifier, and source references. A provider adapter/API boundary allows changing AI providers without changing the assessment workflow. The AI cannot approve, release, or directly set an application to `completed`.
 - **FR-5.6** If AI processing fails, the reviewer receives a clear error and can switch to manual assessment.
@@ -138,9 +138,10 @@ in_review --reviewer releases report--> completed
 
 ## 5. Open decisions to resolve before affected construction
 
-1. How global official-source coverage is represented, monitored, refreshed, and bounded; which source classes are approved.
+1. How global official-source coverage is represented, monitored, refreshed, and bounded; which official government source types are accepted.
 2. AI provider/model and document extraction method; provider adapter interface remains required.
-3. Accent color and design anchor/differentiator under the white two-tone palette constraint.
-4. File size/types and malware scanning approach.
-5. Retention, deletion, privacy/consent, and audit retention requirements.
-6. Deployment target and runtime/monitoring requirements.
+3. Exact dark accent color and design anchor/differentiator under the white two-tone palette constraint.
+4. Fixed simulated fee amount/currency and truthful customer-facing payment wording.
+5. File size/types and malware scanning approach.
+6. Retention, deletion, privacy/consent, and audit retention requirements.
+7. Deployment target and runtime/monitoring requirements.
