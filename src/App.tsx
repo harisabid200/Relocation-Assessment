@@ -5,6 +5,8 @@ import { OwnerInvitePage } from './auth/OwnerInvitePage'
 import { RequireAuth, RoleHome } from './auth/RoleGate'
 import { WorkspacePage } from './auth/WorkspacePage'
 import { useAuth } from './auth/AuthContext'
+import { CustomerDashboard } from './applications/CustomerDashboard'
+import { ApplicationProfileForm } from './applications/ApplicationProfileForm'
 
 function App() {
   return (
@@ -19,7 +21,8 @@ function App() {
           <Route path="/workspace" element={<WorkspaceRedirect />} />
         </Route>
         <Route element={<RequireAuth roles={['customer']} />}>
-          <Route path="/customer" element={<WorkspacePage />} />
+          <Route path="/customer" element={<CustomerDashboard />} />
+          <Route path="/customer/applications/:applicationId" element={<ApplicationProfileForm />} />
         </Route>
         <Route element={<RequireAuth roles={['reviewer']} />}>
           <Route path="/reviewer" element={<WorkspacePage />} />

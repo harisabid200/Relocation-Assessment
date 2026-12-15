@@ -163,6 +163,6 @@ function AuthLayout({ children }: { children: ReactNode }) {
         <p>Every recommendation is grounded in your details, supporting evidence, and an authorized assessor’s review.</p>
       </aside>
     </section>
-    <footer className="footer"><span>WAYPOINT · ACCOUNT ACCESS</span><span>PRIVATE BY DESIGN</span><span>© 2026 WAYPOINT</span></footer>
+    <footer className="footer"><span>WAYPOINT · ACCOUNT ACCESS</span><span>ROLE CONTROLLED ACCESS</span><span>© 2026 WAYPOINT</span></footer>
   </main>
 }

@@ -1,6 +1,6 @@
 # Tasks and AI-DLC Units
 
-**Status:** Construction unit 1 is complete; unit 2 implementation is complete. Supabase credentials, migration application, function deployment, and live auth verification remain environment-dependent.
+**Status:** Construction units 1 and 2 implementation are complete; unit 3 (customer applications and evidence) is in progress. Profile drafts are implemented; upload policy remains pending owner confirmation.
 
 The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–5 person team. Treat the durations and role assignments as planning examples until the team confirms them. Work one small unit at a time; obtain owner validation at the Inception gate and review the outcome of each unit before starting the next.
 
@@ -26,7 +26,7 @@ The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–
 
 1. [x] **Foundation and Supabase setup:** application shell, environment configuration, initial profile/role migration, local setup instructions. Production build completed; no behavioral tests run.
 2. [x] **Identity and access implementation:** customer signup/login/password reset, owner invitations through an Edge Function, fixed-role provisioning, profile RLS, and role-gated routes. Live Supabase configuration and behavioral/security checks remain pending.
-3. [ ] **Customer applications and evidence:** multi-step draft submission, selected structured profile fields, private uploads, own-application list, status tracking.
+3. [ ] **Customer applications and evidence:** multi-step draft submission, selected structured profile fields, private uploads, own-application list, status tracking. Profile draft creation/editing/listing is implemented; document uploads await owner confirmation of file policy.
 4. [ ] **Simulated payment:** fixed-fee action with no provider integration or real charge; label the flow as a demo simulation.
 5. [ ] **Rubric and scoring:** owner-managed rubric versions/criteria/thresholds, pinned versions, deterministic score calculation.
 6. [ ] **Reviewer workflow:** queue, detail/evidence access, score review/override reason, request-info and resubmission, report release, audit trail.

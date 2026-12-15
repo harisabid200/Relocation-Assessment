@@ -1,6 +1,6 @@
 # Waypoint — Relocation Assessment
 
-A React + TypeScript application backed by Supabase. The current build includes the application foundation and customer/staff identity and access workflows; assessment workflows are under development.
+A React + TypeScript application backed by Supabase. The current build includes the application foundation, customer/staff identity and access workflows, and customer application profile drafts; evidence uploads and assessment workflows are under development.
 
 ## Requirements
 
@@ -20,7 +20,7 @@ Configure `http://localhost:5173/**` as an allowed Auth redirect URL in Supabase
 
 ## Database migration
 
-Apply `supabase/migrations/202612150001_profiles.sql` to the Supabase project using the SQL Editor. It creates the fixed role type and profile records, defaults new Auth users to `customer`, and enables row-level access policies.
+Apply `supabase/migrations/202612150001_profiles.sql` and then `supabase/migrations/202612150002_applications.sql` to the Supabase project using the SQL Editor. They create the fixed role/profile foundation and customer-owned draft applications with row-level access policies.
 
 To bootstrap the first Business Owner, create/invite the account in the Supabase Auth dashboard and then assign the role to that exact email in the SQL Editor: `update public.profiles set role = 'business_owner' where lower(email) = lower('owner@example.com');`. Replace the example email and verify one row was updated. After the first owner exists, use the in-app team invitation flow.
 
@@ -30,4 +30,4 @@ For local function development, copy `supabase/functions/.env.example` to `supab
 
 ## Current unit
 
-Customer signup/login/password recovery, role-based route guards, and Business Owner invitations are implemented. Role dashboard features, applications, payments, and assessments are added in later units.
+Customer signup/login/password recovery, role-based route guards, Business Owner invitations, and multi-application profile drafts are implemented. Evidence uploads and assessment workflows are added in later units.
