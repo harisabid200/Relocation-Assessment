@@ -18,7 +18,8 @@
 - [ ] Email/password auth, password reset, invitation flow, fixed roles, and server-side authorization are verified.
 - [ ] Customers can create multiple applications, upload evidence, track status, and view only their own records/released reports.
 - [ ] Reviewers can choose AI-assisted or manual assessment, enter complete structured fields in manual mode, request information, and release reports only after human approval.
-- [ ] Business Owners can version scoring rubrics, manage appropriate users, and view accurate operational KPIs.
+- [ ] Business Owners can version scoring rubrics, activate only valid 0–10 rubrics with active weights totaling 100%, manage appropriate users, and view accurate operational KPIs.
+- [ ] Applications pin the active rubric version when submitted, and submission is blocked until a valid rubric is active.
 - [ ] AI checks documents and explores official pathway sources globally; findings are evidence-linked, show source dates and coverage gaps, are labeled as assistance, and cannot approve/release a report.
 - [ ] Reports contain final score, recommendations from three distinct countries, pathway details, and rationales.
 

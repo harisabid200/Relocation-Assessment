@@ -7,6 +7,7 @@ import { WorkspacePage } from './auth/WorkspacePage'
 import { useAuth } from './auth/AuthContext'
 import { CustomerDashboard } from './applications/CustomerDashboard'
 import { ApplicationProfileForm } from './applications/ApplicationProfileForm'
+import { RubricManagementPage } from './scoring/RubricManagementPage'
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
         <Route element={<RequireAuth roles={['business_owner']} />}>
           <Route path="/owner" element={<WorkspacePage />} />
           <Route path="/owner/users" element={<OwnerInvitePage />} />
+          <Route path="/owner/rubric" element={<RubricManagementPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

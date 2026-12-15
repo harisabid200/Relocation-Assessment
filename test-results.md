@@ -1,6 +1,6 @@
 # Test Results
 
-**Current workspace status:** The application shell, Identity and Access implementation, and customer profile draft flow are present. No behavioral tests have been run; the remaining verification below is **Not Run here** unless an execution log entry says otherwise.
+**Current workspace status:** Foundation, Identity and Access, customer applications/evidence, payment simulation, and rubric configuration are implemented. No behavioral tests have been run; the remaining verification below is **Not Run here** unless an execution log entry says otherwise.
 
 ## Imported reference test record
 
@@ -26,6 +26,8 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 - [ ] Simulated payment action records a clearly labeled simulated-paid state, unlocks submission, and causes no real charge.
 - [ ] Payment RPC enforces PKR 5,000, customer ownership, atomic submission, and idempotent repeated requests.
 - [ ] Rubric versioning and score calculation correctness.
+- [ ] Business Owner can create/edit/deactivate criteria, keep active weights at 100%, define thresholds starting at zero, and activate only a valid version.
+- [ ] Submission pins the active rubric; absent active rubric blocks simulated payment; weighted 0–10 score and threshold mapping are correct.
 - [ ] Reviewer queue, score override justification, audit trail, request-info, and release gate.
 - [ ] Manual assessment fields produce a report draft with three distinct countries and pathways.
 - [ ] AI document checks, global source-backed pathway exploration, three distinct country recommendations, draft labeling, provider failure, provider replacement boundary, and human approval.
@@ -42,5 +44,6 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 | 2026-12-15 | Identity and Access | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 70 modules transformed. No Auth provider, Edge Function, RLS denial, or email flows were exercised against a configured Supabase project. Deno is not installed, so the Edge Function was not independently type-checked. |
 | 2026-12-15 | Customer applications and evidence | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 76 modules transformed. No Supabase migrations, Storage bucket, RLS behavior, live uploads, or customer isolation were exercised. Files remain visibly unscanned; AI analysis is gated until scanning is configured. |
 | 2026-12-15 | Simulated payment | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 78 modules transformed. No payment RPC, transactional state change, idempotency, or RLS behavior was exercised against Supabase. |
+| 2026-12-15 | Rubric configuration and score calculation | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 80 modules transformed. No rubric migration, version RPC, active-weight validation, score calculation, threshold mapping, payment pinning, or RLS behavior was exercised against Supabase. |
 
 **Planned synthetic fixture pack:** To be generated after development of the relevant flows. Planned cases: coherent profile/evidence; missing required evidence; conflicting profile and document details. No fixture files have been generated yet.

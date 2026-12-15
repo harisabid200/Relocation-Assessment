@@ -40,14 +40,15 @@ Adapt the reference data model to Supabase Auth and Postgres. Auth-managed ident
 - **Application:** `id`, `customer_id`, status (`draft`, `submitted`, `in_review`, `info_requested`, `completed`), structured profile (age/personal details, education, work history, language, family/dependants, budget/currency, destination preferences, timeline), pinned rubric version, timestamps.
 - **Document:** `id`, `application_id`, private Storage object key, document type, upload metadata, extraction/check status, timestamps.
 - **PaymentSimulation:** `id`, `application_id`, display amount/currency, status (`unpaid`, `simulated_paid`), actor, timestamp. Records must clearly indicate that no real charge occurred.
-- **RubricVersion:** `id`, version number, active flag, creator, creation time.
-- **ScoringCriterion:** rubric version, name, description, weight, maximum points, active state.
+- **RubricVersion:** `id`, version number, status (`draft`, `active`, `archived`), creator, creation/activation time.
+- **ScoringCriterion:** rubric version, name, description, weight percentage, active state. Criterion score range is fixed at 0–10.
+- **ScoreThreshold:** rubric version, outcome label, minimum score from 0 to 10.
 - **Assessment:** `id`, application, reviewer, mode (`ai_assisted` or `manual`), computed/final score, criterion scores, evidence notes, override justification, three distinct destination countries, pathway details and rationales, rubric version, status, release timestamp.
 - **AIReview/DraftReport:** application, requester, provider/model identifier, document findings, candidate pathways, source references, draft content, timestamps, review/discard state. Preserve the difference between extracted facts, AI inference, and human-confirmed facts.
 - **OfficialSource/PathwayEvidence:** country, pathway, official source URL, source type, retrieval/last-checked time, effective date if available, extracted requirement, supporting text/reference, and coverage/confidence state.
 - **AuditLog:** actor, entity, action, before/after values, timestamp.
 
-The exact schema, indexes, retention, and deletion behavior require review before migrations.
+Core profile, application, document, payment, and rubric schema migrations are present. Retention/deletion policy and live migration/RLS verification still require owner review before production use.
 
 ## 5. Main workflow and state rules
 
@@ -75,7 +76,7 @@ The exact schema, indexes, retention, and deletion behavior require review befor
 
 ## 7. Scoring and pathway exploration
 
-The scoring engine loads the active or application-pinned rubric, maps profile evidence to criterion subscores, applies configured weights, and returns a computed score. The AI research workflow searches across all countries for pathways relevant to the profile and uses official government sources for customer-facing recommendations. Results mark each criterion as supported, unmet, uncertain, or not found, with source links and retrieval dates. Missing source coverage is not equivalent to ineligibility. Rank qualifying pathway options, then select recommendations from three distinct countries; explain the selected pathway and rationale for each. The manual workflow captures equivalent structured reviewer fields. The owner-configured weights, source freshness policy, score scale, thresholds, and tie-breaking rules still require definition.
+The scoring engine loads the application-pinned rubric, accepts active criterion scores from 0 to 10, computes the weighted average (`sum(score × weight_percent) / 100`), and rounds the final score to two decimals. Outcome thresholds use owner-configured minimum scores on the same scale. Simulated submission fails when no active rubric exists. The AI research workflow searches across all countries for pathways relevant to the profile and uses official government sources for customer-facing recommendations. Results mark each criterion as supported, unmet, uncertain, or not found, with source links and retrieval dates. Missing source coverage is not equivalent to ineligibility. Rank qualifying pathway options, then select recommendations from three distinct countries; explain the selected pathway and rationale for each. The manual workflow captures equivalent structured reviewer fields. Source freshness and tie-breaking rules remain open.
 
 ## 8. External interfaces
 
@@ -89,7 +90,7 @@ The reference docs propose these API operations; implement them using approved S
 - Payment simulation runs inside a security-definer database transaction that locks the customer's draft, records PKR 5,000 once, and changes the application to `submitted` atomically. Browser clients have read-only payment access.
 - Assessments: compute score, save manual or AI-assisted assessment, save reviewer override, release report.
 - AI provider adapter: document checks and official-source pathway research; provider/model can be swapped by configuration.
-- Rubric and users: owner-only versioned rubric management and invited account management.
+- Rubric and users: owner-only versioned rubric management and invited account management. Active criteria weights must total 100%; the 0–10 weighted score is calculated deterministically.
 
 ## 9. Decisions pending
 

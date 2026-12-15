@@ -142,6 +142,8 @@ h1 em { color: var(--blue); font-style: normal; }
 .route-loading, .route-error { max-width: 520px; margin: 18vh auto; padding: 25px; border-left: 3px solid var(--blue); background: #f5f7fc; font-size: 13px; line-height: 1.7; }
 .route-error { border-color: #c4473a; background: #fff2f0; }
 .owner-invite-form { max-width: 370px; margin-top: 30px; }
+.owner-action-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 24px; }
+.owner-action-links .invite-link { margin: 0; }
 
 .customer-dashboard { padding: 72px 8.33% 100px; }
 .customer-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
@@ -216,6 +218,44 @@ h1 em { color: var(--blue); font-style: normal; }
 .document-action { padding: 8px 3px; border: 0; background: transparent; color: var(--blue); font-family: var(--mono); font-size: 8px; cursor: pointer; }
 .document-action:hover { text-decoration: underline; text-underline-offset: 3px; }
 .remove-action { color: #9b3831; }
+.rubric-page { padding: 38px 8.33% 95px; }
+.rubric-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 22px; margin: 32px 0 20px; }
+.rubric-heading h1 { font-size: clamp(54px, 6.5vw, 78px); }
+.rubric-state { padding: 9px 11px; border: 1px solid #dce1eb; color: #666c75; font-family: var(--mono); font-size: 8px; letter-spacing: .05em; white-space: nowrap; }
+.state-active { color: #176448; border-color: #b8d7c9; background: #f1f8f4; }
+.state-draft { color: var(--blue); border-color: #bfcdf2; background: #f3f6fc; }
+.rubric-intro { max-width: 650px; margin: 0 0 27px; color: #676c74; font-size: 11px; line-height: 1.75; }
+.rubric-notice { max-width: 670px; padding: 17px; display: flex; flex-direction: column; gap: 6px; border-left: 3px solid var(--blue); background: #f1f4fa; color: #525760; font-size: 11px; line-height: 1.6; }
+.rubric-notice strong { color: var(--ink); font-size: 13px; }
+.rubric-create-button { max-width: 285px; margin-top: 22px; }
+.rubric-history { margin: 14px 0; color: #838891; font-family: var(--mono); font-size: 8px; }
+.active-rubric-summary { margin-top: 25px; max-width: 850px; }
+.active-rubric-row { min-height: 45px; padding: 10px 0; display: grid; grid-template-columns: 1fr auto; gap: 5px 20px; align-items: center; border-bottom: 1px solid var(--line); font-size: 10px; }
+.active-rubric-row strong { font-weight: 600; }
+.active-rubric-row span { color: #6f747c; font-family: var(--mono); font-size: 8px; }
+.active-rubric-row small { grid-column: 1 / -1; color: #858a92; font-size: 9px; }
+.rubric-section-heading { min-height: 53px; margin-top: 40px; padding: 0 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-bottom: 1px solid var(--ink); }
+.rubric-section-heading > div { display: flex; align-items: baseline; gap: 13px; }
+.rubric-section-heading > div > span { color: var(--blue); font-family: var(--mono); font-size: 9px; }
+.rubric-section-heading h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.04em; }
+.weight-total, .rubric-helper { color: #7c8189; font-family: var(--mono); font-size: 8px; letter-spacing: .03em; }
+.weight-total.is-valid { color: #176448; }
+.criterion-list, .threshold-list { border-bottom: 1px solid var(--line); }
+.criterion-row { min-height: 63px; padding: 10px 0; display: grid; grid-template-columns: 1fr 1.5fr 95px 80px auto auto; gap: 11px; align-items: end; border-bottom: 1px solid var(--line); }
+.criterion-row:last-child { border-bottom: 0; }
+.criterion-row label, .rubric-add-form label { display: flex; flex-direction: column; gap: 6px; color: #6b7078; font-family: var(--mono); font-size: 8px; letter-spacing: .03em; }
+.criterion-row input:not([type=checkbox]), .rubric-add-form input { min-width: 0; min-height: 37px; padding: 0 9px; border: 1px solid #d9dce2; border-radius: 0; color: var(--ink); font-family: inherit; font-size: 11px; outline: none; }
+.criterion-row input:focus, .rubric-add-form input:focus { border-color: var(--blue); }
+.criterion-active { display: flex; flex-direction: row !important; align-items: center; min-height: 37px; white-space: nowrap; }
+.criterion-active input { accent-color: var(--blue); }
+.rubric-add-form { display: grid; grid-template-columns: 1fr 1.5fr 95px auto; gap: 11px; align-items: end; padding: 14px 0; }
+.rubric-add-form .secondary-button { white-space: nowrap; }
+.threshold-section-heading { margin-top: 48px; }
+.threshold-row { grid-template-columns: 1.2fr 130px 1fr auto auto; }
+.threshold-range { min-height: 37px; display: flex; align-items: center; color: #777c84; font-family: var(--mono); font-size: 9px; }
+.threshold-add-form { grid-template-columns: 1.2fr 200px auto; }
+.rubric-activate-row { margin-top: 28px; padding-top: 17px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.rubric-activate-row p { max-width: 480px; margin: 0; color: #777c84; font-size: 10px; line-height: 1.6; }
 .payment-panel { margin-top: 34px; padding: 24px; display: grid; grid-template-columns: 1fr minmax(220px, 340px); gap: 25px; align-items: center; background: #f1f4fa; border-top: 2px solid var(--blue); }
 .payment-panel-copy .eyebrow { margin-bottom: 17px; }
 .payment-panel h2 { margin: 0; font-size: 30px; line-height: 1.07; letter-spacing: -.06em; font-weight: 600; }
@@ -287,6 +327,14 @@ h1 em { color: var(--blue); font-style: normal; }
   .upload-controls { grid-template-columns: 1fr; }
   .payment-panel { grid-template-columns: 1fr; padding: 19px; gap: 20px; }
   .payment-panel h2 { font-size: 27px; }
+  .rubric-page { padding: 28px 5% 70px; }
+  .rubric-heading { align-items: flex-start; flex-direction: column; }
+  .rubric-section-heading { align-items: flex-start; flex-direction: column; padding-bottom: 12px; }
+  .criterion-row, .threshold-row { grid-template-columns: 1fr 1fr; align-items: end; }
+  .criterion-row > label:first-child, .threshold-row > label:first-child { grid-column: 1 / -1; }
+  .rubric-add-form, .threshold-add-form { grid-template-columns: 1fr 1fr; }
+  .rubric-add-form > label:nth-child(2) { grid-column: 1 / -1; }
+  .rubric-activate-row { align-items: stretch; flex-direction: column; }
   .document-row { grid-template-columns: 32px 1fr auto; gap: 9px; padding: 9px 0; }
   .document-action.remove-action { grid-column: 3; grid-row: 2; }
   .document-name { grid-column: 2; }

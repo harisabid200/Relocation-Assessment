@@ -71,7 +71,7 @@ Customers need a consistent, explainable assessment of relocation options based 
 - **FR-4.1** Reviewers see a sortable/filterable queue of submitted or resubmitted applications and can open their permitted application details.
 - **FR-4.2** Reviewers can inspect profile data and supporting documents using access-controlled links.
 - **FR-4.3** The reviewer can choose AI-assisted assessment or manual assessment for an application.
-- **FR-4.4** In manual mode, the reviewer can enter criterion-level scores, evidence notes, final score, three distinct destination countries, one or more pathway details per country, and a rationale for each recommendation. The system generates a report draft from those fields.
+- **FR-4.4** In manual mode, the reviewer scores each active rubric criterion from 0 to 10, enters evidence notes, and receives a final score computed as the weighted average on a 0–10 scale. The reviewer also enters three distinct destination countries, one or more pathway details per country, and a rationale for each recommendation. The system generates a report draft from those fields.
 - **FR-4.5** In AI-assisted mode, the reviewer can request document/pathway analysis and a report draft; the reviewer can edit all generated fields before approval.
 - **FR-4.6** Both modes use the active or application-pinned rubric and record reviewer identity, rubric version, and assessment mode.
 - **FR-4.7** A reviewer may override a computed score only with a required justification note; the change is auditable.
@@ -90,10 +90,11 @@ Customers need a consistent, explainable assessment of relocation options based 
 
 ### FR-6 Business Owner rubric and user management
 
-- **FR-6.1** The Business Owner can create, edit, and deactivate scoring criteria with name, description, weight, and maximum points.
-- **FR-6.2** The Business Owner can define score thresholds/outcome bands.
-- **FR-6.3** Rubrics are versioned. An assessment retains the version under which it was scored; new assessments use the latest active version.
-- **FR-6.4** The Business Owner can invite and deactivate Reviewer/Business Owner accounts.
+- **FR-6.1** The Business Owner can create, edit, and deactivate scoring criteria with a name, description, weight percentage, and active state. Criterion scores use a fixed 0–10 scale.
+- **FR-6.2** The Business Owner can define outcome labels and minimum scores on the 0–10 scale; the first threshold must start at 0.
+- **FR-6.3** Active criterion weights must total exactly 100% before activation. Final score is the sum of each criterion score multiplied by its weight, divided by 100, rounded to two decimal places.
+- **FR-6.4** Rubrics are versioned. Simulated payment pins the currently active rubric to the application; payment/submission is blocked if no active rubric exists. A later rubric edit creates a draft version, preserving the version pinned to existing applications.
+- **FR-6.5** The Business Owner can invite and deactivate Reviewer/Business Owner accounts.
 
 ### FR-7 Dashboards
 
@@ -117,7 +118,6 @@ in_review --reviewer releases report--> completed
 - **AC-03:** A customer can create two independent applications and cannot view another customer's application or documents.
 - **AC-04:** A customer can save multiple drafts, enter exact age and other profile data, add profile-relevant evidence in supported formats up to 10 MB each, and view status updates. Other customers cannot access the application or its files.
 - **AC-05:** The customer sees the fixed fee of PKR 5,000 and a `Pay` button within a clearly labeled demo/simulation flow; clicking it records `simulated_paid` and unlocks submission without charging funds or calling a gateway.
-- **AC-16:** A customer cannot mark another customer's application paid, change the fixed amount, or create duplicate payment records by repeating the action.
 - **AC-06:** Submitted applications cannot be edited until a reviewer requests information; the customer can edit and resubmit after that request.
 - **AC-07:** An authorized reviewer can choose AI-assisted or manual mode. Manual mode accepts criterion scores, evidence notes, final score, three distinct countries, pathways, and rationales, then generates a report draft.
 - **AC-08:** A score override without justification is rejected; an override with justification records actor, timestamp, and before/after values.
@@ -128,6 +128,9 @@ in_review --reviewer releases report--> completed
 - **AC-13:** Rubric edits create a new version; in-progress assessments retain their pinned version and new assessments use the approved active version.
 - **AC-14:** Owner dashboard aggregates match persisted application states and payment records for the defined reporting scope.
 - **AC-15:** No workflow files or submits an immigration application to a government authority.
+- **AC-16:** A customer cannot mark another customer's application paid, change the fixed amount, or create duplicate payment records by repeating the action.
+- **AC-17:** Rubric activation is rejected without at least one active criterion, active weights totaling 100%, and an outcome threshold beginning at 0. A reviewer score outside 0–10 is rejected; valid scores produce the weighted 0–10 result.
+- **AC-18:** Payment/submission is rejected if no active rubric exists. Successful simulated payment pins the active rubric version and transitions the application to `submitted` atomically.
 
 ## 4. Non-functional requirements
 

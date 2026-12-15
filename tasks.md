@@ -1,6 +1,6 @@
 # Tasks and AI-DLC Units
 
-**Status:** Construction units 1–4 implementation is complete; unit 5 (rubric and scoring) awaits confirmation of the scoring model. Supabase migrations, RPC, and live RLS behavior still need environment verification.
+**Status:** Construction units 1–5 implementation is complete; unit 6 (reviewer assessment workflow) is next. Supabase migrations, RPC, and live RLS behavior still need environment verification.
 
 The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–5 person team. Treat the durations and role assignments as planning examples until the team confirms them. Work one small unit at a time; obtain owner validation at the Inception gate and review the outcome of each unit before starting the next.
 
@@ -14,6 +14,7 @@ The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–
 - [x] Confirm payment is simulated only; no gateway or real charge is required.
 - [x] Confirm simulated payment fee is PKR 5,000.
 - [x] Confirm customer profile captures exact age.
+- [x] Confirm criterion scores and weighted final score use a 0–10 scale, active weights total 100%, and outcome thresholds are Business Owner-configurable.
 - [x] Confirm both AI-assisted and manual assessment modes; provider must be replaceable behind an API boundary.
 - [x] Confirm React + TypeScript, Swiss anchor, white/deep-blue palette, and visible grid motif.
 - [x] Select DeepSeek for the prototype with an API adapter that supports later provider replacement.
@@ -30,7 +31,7 @@ The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–
 2. [x] **Identity and access implementation:** customer signup/login/password reset, owner invitations through an Edge Function, fixed-role provisioning, profile RLS, and role-gated routes. Live Supabase configuration and behavioral/security checks remain pending.
 3. [x] **Customer applications and evidence implementation:** multi-step profile drafts with exact age, profile-relevant private file uploads, own-application list, and status tracking. Supabase migration/RLS verification remains pending.
 4. [x] **Simulated payment implementation:** fixed PKR 5,000 action via an idempotent database function; customer UI labels it as a demo simulation. Live RPC/RLS checks remain pending.
-5. [ ] **Rubric and scoring:** owner-managed rubric versions/criteria/thresholds, pinned versions, deterministic score calculation.
+5. [x] **Rubric and scoring implementation:** Business Owner-managed versioned criteria and outcome thresholds; 0–10 weighted calculation; 100% active weight validation; application rubric pinning. Live Supabase migration/RLS checks remain pending.
 6. [ ] **Reviewer workflow:** queue, detail/evidence access, score review/override reason, request-info and resubmission, report release, audit trail.
 7. [ ] **AI document and pathway agent:** extraction/check findings, official-source pathway search across countries with references/coverage notes, provider adapter, reviewer-visible draft and human approval controls.
 8. [ ] **Role dashboards:** customer, reviewer, and Business Owner views and accurate aggregate KPIs.
