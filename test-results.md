@@ -32,7 +32,7 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 - [ ] Manual assessment fields produce a report draft with three distinct countries and pathways.
 - [ ] AI document checks, global source-backed pathway exploration, three distinct country recommendations, draft labeling, provider failure, provider replacement boundary, and human approval.
 - [ ] DeepSeek adapter selection, mock/provider-switch behavior, server-side key handling, and synthetic-only data restriction before privacy approval.
-- [ ] After document upload and assessment flows exist, generate and exercise fictional test fixtures: a coherent case, missing evidence, and conflicting profile/document details. Mark every artifact `SAMPLE / NOT OFFICIAL`; do not use real PII, official logos, or government document templates.
+- [ ] Exercise the generated synthetic fixture pack after document upload and assessment flows exist: a coherent case, missing evidence, and conflicting profile/document details. Every PDF is marked `SAMPLE / NOT OFFICIAL`; no real PII, official logos, or government document templates are used.
 - [ ] Dashboard aggregates and responsive behavior.
 - [ ] Agreed performance, security, and data-protection requirements.
 
@@ -46,4 +46,4 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 | 2026-12-15 | Simulated payment | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 78 modules transformed. No payment RPC, transactional state change, idempotency, or RLS behavior was exercised against Supabase. |
 | 2026-12-15 | Rubric configuration and score calculation | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 80 modules transformed. No rubric migration, version RPC, active-weight validation, score calculation, threshold mapping, payment pinning, or RLS behavior was exercised against Supabase. |
 
-**Planned synthetic fixture pack:** To be generated after development of the relevant flows. Planned cases: coherent profile/evidence; missing required evidence; conflicting profile and document details. No fixture files have been generated yet.
+**Generated synthetic fixture pack:** `output/pdf/synthetic-test-pack/` and `output/pdf/synthetic-test-pack.zip` contain 14 upload-ready PDF samples across three scenarios and per-case profile/expected-observation notes. All 14 pages were visually inspected from the same raster images embedded in the PDFs; the files are fictionally authored and clearly marked `SAMPLE / NOT OFFICIAL`. This checks artifact generation and layout only. App upload, AI extraction, and reviewer behavior have not been tested; those checks remain pending until the corresponding flows are implemented. Use synthetic fixtures only for AI demonstrations until malware scanning and DeepSeek data handling/consent are reviewed for customer files.

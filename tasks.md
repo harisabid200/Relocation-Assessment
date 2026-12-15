@@ -22,7 +22,7 @@ The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–
 - [ ] Review DeepSeek data processing/retention/location/consent before any real customer data; use synthetic data until approved.
 - [ ] Confirm hosting/deployment target and document extraction approach.
 - [x] Confirm evidence checklist categories, PDF/JPG/PNG formats, and 10 MB per-file limit; uploaded files stay unscanned until a scanner is configured.
-- [ ] Select/configure malware scanner before enabling AI document analysis; confirm privacy/retention and operational targets.
+- [ ] Select/configure malware scanner before enabling AI analysis of arbitrary customer uploads or production evidence use; confirm privacy/retention and operational targets. Scanner deployment is deferred for the current synthetic-only prototype; account signup does not make uploaded files safe.
 - [ ] Owner/team review and approve `intent.md`, `specs.md`, and `design.md` before construction.
 
 ## Construction — proposed units (one at a time)
@@ -37,7 +37,7 @@ The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–
 8. [ ] **Role dashboards:** customer, reviewer, and Business Owner views and accurate aggregate KPIs.
 9. [ ] **Hardening and release preparation:** regression against approved acceptance criteria, security review, staging verification, and completed release checklist.
 
-**Post-development test data:** After the relevant upload and assessment flows are implemented, generate a small, clearly synthetic test pack for exercising document checks and pathway matching. Include a coherent profile, a missing-evidence case, and a case with conflicting profile/document details. Mark every generated artifact `SAMPLE / NOT OFFICIAL`; use fictional data and no real identities, official logos, or government-issued document templates. Record the files and scenarios in `test-results.md`. These fixtures are for test environments only.
+**Synthetic team test data:** A fictional upload-ready pack is available under `output/pdf/synthetic-test-pack/` and as `output/pdf/synthetic-test-pack.zip`. It includes a coherent profile, a missing-evidence case, and a case with conflicting profile/document details. Every PDF is marked `SAMPLE / NOT OFFICIAL`; it uses no real identities, official logos, or government-issued document templates. These fixtures are for test environments only. Exercise the cases after the relevant upload and AI assessment flows are implemented.
 
 The owner may reorder units after architecture approval. Do not begin a dependent unit while its open decisions remain unresolved.
 

@@ -20,7 +20,13 @@ Configure `http://localhost:5173/**` as an allowed Auth redirect URL in Supabase
 
 ## Database migration
 
-Apply `supabase/migrations/202612150001_profiles.sql` through `supabase/migrations/202612150005_rubric_configuration.sql` in order to the Supabase project using the SQL Editor. They create role/profile records, customer-owned drafts, a private evidence bucket, the PKR 5,000 payment simulation, and versioned rubric configuration. Uploaded files remain marked unscanned; do not enable AI document analysis until a malware scanner is configured.
+Apply `supabase/migrations/202612150001_profiles.sql` through `supabase/migrations/202612150005_rubric_configuration.sql` in order to the Supabase project using the SQL Editor. They create role/profile records, customer-owned drafts, a private evidence bucket, the PKR 5,000 payment simulation, and versioned rubric configuration. Uploaded files remain marked unscanned. Synthetic fixture documents may be used for AI demonstrations; do not send arbitrary customer uploads to AI until malware scanning and DeepSeek data handling/consent are reviewed.
+
+## Synthetic team test data
+
+The `output/pdf/synthetic-test-pack/` folder and `output/pdf/synthetic-test-pack.zip` contain upload-ready fictional examples for three cases: coherent profile/evidence, missing evidence, and conflicting details. Every PDF is marked `SAMPLE / NOT OFFICIAL`; no government templates or logos are used. Each case README lists profile values to enter and expected reviewer observations. Use the files only in a test environment.
+
+To regenerate the pack, install `scripts/requirements-synthetic-test-pack.txt` into a Python environment and run `python scripts/generate_synthetic_test_pack.py`.
 
 To bootstrap the first Business Owner, create/invite the account in the Supabase Auth dashboard and then assign the role to that exact email in the SQL Editor: `update public.profiles set role = 'business_owner' where lower(email) = lower('owner@example.com');`. Replace the example email and verify one row was updated. After the first owner exists, use the in-app team invitation flow.
 
