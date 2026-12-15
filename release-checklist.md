@@ -8,6 +8,7 @@
 - [ ] Global country/pathway search coverage, accepted official government source types, and freshness behavior are documented; unknown coverage is not presented as ineligibility.
 - [ ] Fixed-fee payment simulation makes no real charge and is accurately presented as a simulation; it is not represented as gateway-confirmed or actual revenue.
 - [ ] AI provider, model, document processing, data handling, source access, and replacement API boundary are approved.
+- [ ] DeepSeek data processing, retention, storage location, and consent are reviewed before real customer data is sent; prototype data is synthetic until then.
 - [ ] Product language makes clear that recommendations are not legal advice or guaranteed outcomes and that the product does not file applications.
 
 ## Application behavior
@@ -26,6 +27,7 @@
 - [ ] Document links are private and short-lived; upload types/size and scanning behavior are documented.
 - [ ] Audit records cover score changes, status changes, rubric activation, user changes, and report release.
 - [ ] Privacy/consent, retention/deletion, encryption, backup, and data-residency requirements are approved.
+- [ ] UI follows the approved Swiss direction: white surface, Yves Klein Blue accent, and visible grid.
 - [ ] Deployment environments, monitoring/alerts, rollback, support owner, and incident process are documented.
 
 ## Verification and documentation

@@ -1,6 +1,6 @@
 # System Design
 
-**Status:** Inception draft updated with owner decisions: Supabase, React + TypeScript, global country scope, three distinct destination countries, dual AI/manual assessment, simulated payment, and GitHub repository. AI provider, design accent, deployment, and data/source operations remain open.
+**Status:** Inception draft updated with owner decisions: Supabase, React + TypeScript, global country scope, three distinct destination countries, dual AI/manual assessment, simulated payment, Swiss white/deep-blue visual direction, DeepSeek prototype provider, and GitHub repository. AI data handling, payment fee details, deployment, and source operations remain open.
 
 ## 1. Product architecture
 
@@ -28,9 +28,9 @@ Dashboard screens belong to each role workflow; scoring and AI support belong to
 - **Backend:** Supabase (owner-specified): Auth, PostgreSQL, private Storage, and trusted server-side functions as needed.
 - **Frontend:** React + TypeScript SPA with role-based routes.
 - **Payments:** in-app simulation only; no payment gateway or real money movement.
-- **AI provider:** not selected. Use an adapter/API boundary so provider configuration can be replaced without changing application workflow.
+- **AI provider:** DeepSeek API for the prototype. Keep a provider adapter so DeepSeek can be replaced by OpenAI, Gemini, Claude, or another approved provider without changing assessment workflow. Provider-specific differences in tools, structured output, and model behavior must be normalized at the adapter boundary.
 - **Development method:** AWS AI-DLC (Inception, Construction, Operations) with owner validation gates. This describes the development lifecycle; it does not replace Supabase as the app backend.
-- **Visual direction:** use the linked frontend-design skill and a two-tone palette with white plus one dark complementary color; pink and purple tones are excluded. The exact shade, anchor, and visual differentiator remain open.
+- **Visual direction:** Swiss anchor from the linked frontend-design skill: white `#FFFFFF`, Yves Klein Blue `#002FA7`, sans typography, and a visible grid. This uses the requested white/deep-blue two-tone direction and excludes pink/purple. The grid is the signature layout motif.
 
 ## 4. Core data model (logical)
 
@@ -52,9 +52,9 @@ The exact schema, indexes, retention, and deletion behavior require review befor
 ## 5. Main workflow and state rules
 
 1. Customer creates a draft application and uploads evidence to private storage.
-2. Customer uses the simulated payment action at a fixed configured fee; no actual payment method is charged. The application records this as a simulation, not verified revenue. Fee amount and truthful customer-facing wording remain open.
+2. Customer uses the simulated payment action at a fixed configured fee; no actual payment method is charged. The application records this as a simulation, not verified revenue. Fee amount remains open; customer-facing flow is labeled as a demo simulation.
 3. Submitted applications enter the reviewer queue. The reviewer chooses AI-assisted or manual assessment.
-4. In AI mode, the provider adapter calls the selected model to check evidence and research pathways across all countries. Customer-facing recommendations use official government sources and carry references and uncertainty. Global scope is an intended search universe, not a claim that every country's current rules are indexed or covered.
+4. In AI mode, the provider adapter calls DeepSeek to check evidence and research pathways across all countries. Customer-facing recommendations use official government sources and carry references and uncertainty. Global scope is an intended search universe, not a claim that every country's current rules are indexed or covered.
 5. In manual mode, the reviewer enters rubric criterion scores, evidence notes, final score, three distinct destination countries, selected pathways, and rationales. Both modes produce an editable report draft.
 6. Reviewer validates evidence/findings and score, may override with a reason, and may ask the customer for more information.
 7. Reviewer approves and explicitly releases the final result. Only then does the application become `completed` and the report become customer-visible.
@@ -68,6 +68,8 @@ The exact schema, indexes, retention, and deletion behavior require review befor
 - Store documents in a private bucket and issue short-lived authorized links; never use publicly listable document URLs.
 - Record audit events for scoring, overrides, status changes, rubric activation, account changes, and release.
 - Treat uploaded content as untrusted input. AI prompts and extraction must resist instructions embedded inside documents; document content is evidence, not agent instructions.
+- Keep AI API keys in server-side secrets, never browser code. For the prototype, use synthetic documents/profile data only until DeepSeek API data handling, retention, location, and consent terms for real customer data have been reviewed.
+- DeepSeek's Responses API is documented as stateless for responses/conversations; do not treat that as a complete data-retention or data-residency guarantee for all input processing.
 - Agree on privacy notice, consent, data minimization, retention, deletion, and AI provider processing terms before real customer data is used.
 
 ## 7. Scoring and pathway exploration
@@ -90,8 +92,7 @@ The reference docs propose these API operations; implement them using approved S
 ## 9. Decisions pending
 
 - Global official government source coverage, freshness/monitoring policy, and behavior when no reliable source is found.
-- AI model/provider and allowed inputs, extraction method, and provider-specific data handling.
-- Exact dark accent color, design anchor, and differentiator for the white two-tone palette.
-- Fixed simulated fee amount/currency and truthful customer-facing wording.
+- Approval for using DeepSeek with real customer data and the data-processing/consent policy; extraction method.
+- Fixed simulated fee amount and currency.
 - Hosting/deployment and CI/CD target.
 - File limits/scanning, privacy/retention, audit retention, availability, and performance targets.

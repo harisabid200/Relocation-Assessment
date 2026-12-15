@@ -27,6 +27,7 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 - [ ] Reviewer queue, score override justification, audit trail, request-info, and release gate.
 - [ ] Manual assessment fields produce a report draft with three distinct countries and pathways.
 - [ ] AI document checks, global source-backed pathway exploration, three distinct country recommendations, draft labeling, provider failure, provider replacement boundary, and human approval.
+- [ ] DeepSeek adapter selection, mock/provider-switch behavior, server-side key handling, and synthetic-only data restriction before privacy approval.
 - [ ] Dashboard aggregates and responsive behavior.
 - [ ] Agreed performance, security, and data-protection requirements.
 

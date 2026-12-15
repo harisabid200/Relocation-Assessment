@@ -1,6 +1,6 @@
 # Intent
 
-**Status:** Inception draft — product scope choices recorded; AI provider, simulated-payment presentation/fee details, exact dark color/anchor, and operational policies remain open.
+**Status:** Inception draft — product scope and visual choices recorded; AI data handling, simulated-payment fee details, and operational policies remain open.
 
 ## Why this project exists
 
@@ -38,9 +38,8 @@ People considering relocation often do not know which pathways fit their circums
 
 ## Open decisions
 
-- All countries are in scope for pathway discovery. Customer-facing recommendations use official government sources; actual coverage depends on sources found and must show gaps rather than invent unsupported findings.
-- AI provider/model and document extraction approach; the integration must allow provider replacement through an API boundary.
-- Exact dark accent color, frontend anchor, and differentiator. React + TypeScript and a white-plus-dark palette are selected; pink/purple tones are excluded.
-- Fixed simulated fee amount/currency and truthful customer-facing payment wording; no real gateway is in scope.
-- Deployment target, GitHub remote branch/release process, and operational policies.
+- DeepSeek data-processing approval for real customer data (retention, storage location, permitted data, consent), plus document extraction approach.
+- Fixed simulated fee amount and currency; no real gateway is in scope.
+- Global official-source coverage/freshness policy and behavior when sources are missing or ambiguous.
+- Deployment target and operational policies, including privacy, retention, uploads, and monitoring.
 - Privacy notice, retention/deletion, supported upload limits, and operational targets.

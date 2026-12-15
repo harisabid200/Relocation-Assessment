@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS)
 
-**Status:** Inception draft. The downloaded project Markdown provides the detailed requirements baseline. Owner decisions recorded: all-country pathway discovery with official sources for customer-facing recommendations, three distinct destination countries, fixed-fee simulated payment, AI-assisted and manual assessment modes, React + TypeScript, white-plus-dark palette, and GitHub repository `harisabid200/Relocation-Assessment`. AI provider, payment presentation/fee details, exact color/anchor, and deployment remain open. The separate source SRS document is present in the reference folder but has not been independently reviewed here.
+**Status:** Inception draft. The downloaded project Markdown provides the detailed requirements baseline. Owner decisions recorded: all-country pathway discovery with official sources for customer-facing recommendations, three distinct destination countries, fixed-fee simulated payment, AI-assisted and manual assessment modes, React + TypeScript, Swiss white/deep-blue visual direction, DeepSeek for the prototype behind a replaceable adapter, and GitHub repository `harisabid200/Relocation-Assessment`. AI data handling, payment amount/currency, and deployment remain open. The separate source SRS document is present in the reference folder but has not been independently reviewed here.
 
 ## 1. Business Requirements Document (BRD)
 
@@ -37,7 +37,7 @@ Customers need a consistent, explainable assessment of relocation options based 
 
 **Out of scope:** filing immigration/visa paperwork, government system integrations, legal advice or guaranteed outcomes, real payment processing, and native mobile apps.
 
-**Constraints:** Supabase is the specified backend. React + TypeScript is selected for the frontend. Payment is a fixed-fee simulation with no real gateway; fee amount/currency and truthful presentation remain open. AI integration must use a replaceable provider API boundary. Global country scope does not imply complete or current data for every country; customer-facing recommendations use official government sources and must show unsupported/uncertain coverage. AI output is assistive; no AI-only score or report may be released.
+**Constraints:** Supabase is the specified backend. React + TypeScript is selected for the frontend. The Swiss visual anchor uses a white surface, deep-blue accent, and visible grid. Payment is a fixed-fee simulation with no real gateway; fee amount/currency remain open. DeepSeek is the prototype AI provider behind a replaceable API adapter. Do not send real customer documents or sensitive profile data to an AI provider until data processing, retention, location, and consent have been reviewed. Global country scope does not imply complete or current data for every country; customer-facing recommendations use official government sources and must show unsupported/uncertain coverage. AI output is assistive; no AI-only score or report may be released.
 
 ## 2. Functional Requirements Document (FRD)
 
@@ -59,9 +59,9 @@ Customers need a consistent, explainable assessment of relocation options based 
 
 ### FR-3 Simulated payment
 
-- **FR-3.1** A customer can choose a simulated payment action for an application at a fixed configured fee; the simulation records payment completion without contacting a payment gateway. Fee amount/currency and customer-facing wording remain open.
+- **FR-3.1** A customer can choose the `Pay` action for an application at a fixed configured fee within a clearly labeled demo/simulation flow; the simulation records payment completion without contacting a payment gateway. Fee amount/currency remain open.
 - **FR-3.2** Simulated payment confirmation transitions the application from `draft` to `submitted`.
-- **FR-3.3** The UI must label payment as simulated and must not imply that real funds were transferred.
+- **FR-3.3** The customer flow uses a `Pay` button inside a clearly labeled demo/simulation flow. It must not imply that a real transaction or gateway confirmation occurred; it does not need the phrase "you will not be charged."
 - **FR-3.4** A future real gateway is outside the current implementation scope.
 
 ### FR-4 Reviewer assessment and report release
@@ -83,7 +83,7 @@ Customers need a consistent, explainable assessment of relocation options based 
 - **FR-5.2** The agent checks submitted documents and compares relevant extracted information with the customer profile, identifying missing evidence, inconsistencies, and items for human follow-up. It must distinguish a content/consistency check from proof of document authenticity.
 - **FR-5.3** The agent explores pathways across all countries. Customer-facing recommendations use official government sources and return explanations, evidence, source references, and uncertainty/coverage limitations. A country may be recommended only when available source evidence supports relevant requirements; missing coverage must be shown as unknown, not as ineligibility.
 - **FR-5.4** The agent may prepare a clearly labeled draft narrative/report for the reviewer to edit. If a suggested score is produced, it is advisory and must not replace rubric calculation or reviewer decision.
-- **FR-5.5** AI output is stored with application, requester, timestamp, provider/model identifier, and source references. A provider adapter/API boundary allows changing AI providers without changing the assessment workflow. The AI cannot approve, release, or directly set an application to `completed`.
+- **FR-5.5** AI output is stored with application, requester, timestamp, provider/model identifier, and source references. DeepSeek is the prototype provider. A provider adapter/API boundary allows changing to OpenAI, Gemini, Claude, or another approved provider without changing the assessment workflow. The AI cannot approve, release, or directly set an application to `completed`.
 - **FR-5.6** If AI processing fails, the reviewer receives a clear error and can switch to manual assessment.
 
 ### FR-6 Business Owner rubric and user management
@@ -114,7 +114,7 @@ in_review --reviewer releases report--> completed
 - **AC-02:** Role-sensitive requests from unauthorized roles are denied server-side.
 - **AC-03:** A customer can create two independent applications and cannot view another customer's application or documents.
 - **AC-04:** A customer can save a draft, add profile data and supporting documents, and view status updates.
-- **AC-05:** An application cannot be submitted until the customer uses the clearly labeled simulated payment action; the action records simulated paid status and unlocks submission without charging funds or calling a gateway.
+- **AC-05:** The customer sees the fixed fee and a `Pay` button within a clearly labeled demo/simulation flow; clicking it records `simulated_paid` and unlocks submission without charging funds or calling a gateway.
 - **AC-06:** Submitted applications cannot be edited until a reviewer requests information; the customer can edit and resubmit after that request.
 - **AC-07:** An authorized reviewer can choose AI-assisted or manual mode. Manual mode accepts criterion scores, evidence notes, final score, three distinct countries, pathways, and rationales, then generates a report draft.
 - **AC-08:** A score override without justification is rejected; an override with justification records actor, timestamp, and before/after values.
@@ -139,9 +139,8 @@ in_review --reviewer releases report--> completed
 ## 5. Open decisions to resolve before affected construction
 
 1. How global official-source coverage is represented, monitored, refreshed, and bounded; which official government source types are accepted.
-2. AI provider/model and document extraction method; provider adapter interface remains required.
-3. Exact dark accent color and design anchor/differentiator under the white two-tone palette constraint.
-4. Fixed simulated fee amount/currency and truthful customer-facing payment wording.
-5. File size/types and malware scanning approach.
-6. Retention, deletion, privacy/consent, and audit retention requirements.
-7. Deployment target and runtime/monitoring requirements.
+2. DeepSeek data-processing approval for real customer data (retention, storage location, permitted data, and consent); document extraction method.
+3. Fixed simulated fee amount and currency.
+4. File size/types and malware scanning approach.
+5. Retention, deletion, privacy/consent, and audit retention requirements.
+6. Deployment target and runtime/monitoring requirements.
