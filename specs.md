@@ -63,7 +63,8 @@ Customers need a consistent, explainable assessment of relocation options based 
 - **FR-3.1** A customer can choose the `Pay` action for an application at the fixed fee of PKR 5,000 within a clearly labeled demo/simulation flow; the simulation records payment completion without contacting a payment gateway.
 - **FR-3.2** Simulated payment confirmation transitions the application from `draft` to `submitted`.
 - **FR-3.3** The customer flow uses a `Pay` button inside a clearly labeled demo/simulation flow. It must not imply that a real transaction or gateway confirmation occurred; it does not need the phrase "you will not be charged."
-- **FR-3.4** A future real gateway is outside the current implementation scope.
+- **FR-3.4** A payment simulation is recorded once per application with amount PKR 5,000, currency PKR, `simulated_paid` status, actor, and timestamp. Repeated requests return the existing record and do not create another payment.
+- **FR-3.5** The payment simulation is performed by a trusted database function; customers cannot insert or edit payment records directly. A future real gateway is outside the current implementation scope.
 
 ### FR-4 Reviewer assessment and report release
 
@@ -116,6 +117,7 @@ in_review --reviewer releases report--> completed
 - **AC-03:** A customer can create two independent applications and cannot view another customer's application or documents.
 - **AC-04:** A customer can save multiple drafts, enter exact age and other profile data, add profile-relevant evidence in supported formats up to 10 MB each, and view status updates. Other customers cannot access the application or its files.
 - **AC-05:** The customer sees the fixed fee of PKR 5,000 and a `Pay` button within a clearly labeled demo/simulation flow; clicking it records `simulated_paid` and unlocks submission without charging funds or calling a gateway.
+- **AC-16:** A customer cannot mark another customer's application paid, change the fixed amount, or create duplicate payment records by repeating the action.
 - **AC-06:** Submitted applications cannot be edited until a reviewer requests information; the customer can edit and resubmit after that request.
 - **AC-07:** An authorized reviewer can choose AI-assisted or manual mode. Manual mode accepts criterion scores, evidence notes, final score, three distinct countries, pathways, and rationales, then generates a report draft.
 - **AC-08:** A score override without justification is rejected; an override with justification records actor, timestamp, and before/after values.

@@ -20,7 +20,7 @@ Configure `http://localhost:5173/**` as an allowed Auth redirect URL in Supabase
 
 ## Database migration
 
-Apply `supabase/migrations/202612150001_profiles.sql`, `supabase/migrations/202612150002_applications.sql`, and `supabase/migrations/202612150003_application_documents.sql` in order to the Supabase project using the SQL Editor. They create role/profile records, customer-owned drafts, and a private evidence bucket with storage and metadata row-level access policies. Uploaded files remain marked unscanned; do not enable AI document analysis until a malware scanner is configured.
+Apply `supabase/migrations/202612150001_profiles.sql`, `supabase/migrations/202612150002_applications.sql`, `supabase/migrations/202612150003_application_documents.sql`, and `supabase/migrations/202612150004_simulated_payments.sql` in order to the Supabase project using the SQL Editor. They create role/profile records, customer-owned drafts, a private evidence bucket, and the PKR 5,000 payment simulation. Uploaded files remain marked unscanned; do not enable AI document analysis until a malware scanner is configured.
 
 To bootstrap the first Business Owner, create/invite the account in the Supabase Auth dashboard and then assign the role to that exact email in the SQL Editor: `update public.profiles set role = 'business_owner' where lower(email) = lower('owner@example.com');`. Replace the example email and verify one row was updated. After the first owner exists, use the in-app team invitation flow.
 
@@ -30,4 +30,4 @@ For local function development, copy `supabase/functions/.env.example` to `supab
 
 ## Current unit
 
-Customer signup/login/password recovery, role-based route guards, Business Owner invitations, and multi-application profile drafts are implemented. Evidence uploads and assessment workflows are added in later units.
+Customer signup/login/password recovery, role-based route guards, Business Owner invitations, multi-application profile drafts, private evidence uploads, and PKR 5,000 simulated payment are implemented. Scoring, reviewer, and AI workflows are added in later units.

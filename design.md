@@ -86,6 +86,7 @@ The reference docs propose these API operations; implement them using approved S
 - Applications: create/edit draft, submit after payment, list own/authorized records, detail, request-info/resubmit.
 - Documents: upload, metadata, authorized view, extraction/check status.
 - Simulated payment: record a clearly labeled simulated-paid action without a gateway or actual money movement.
+- Payment simulation runs inside a security-definer database transaction that locks the customer's draft, records PKR 5,000 once, and changes the application to `submitted` atomically. Browser clients have read-only payment access.
 - Assessments: compute score, save manual or AI-assisted assessment, save reviewer override, release report.
 - AI provider adapter: document checks and official-source pathway research; provider/model can be swapped by configuration.
 - Rubric and users: owner-only versioned rubric management and invited account management.

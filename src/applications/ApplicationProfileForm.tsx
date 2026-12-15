@@ -5,6 +5,7 @@ import { WorkspaceHeader } from '../auth/OwnerInvitePage'
 import { getCustomerApplication, saveCustomerApplicationProfile } from './applicationApi'
 import type { ApplicationProfile, CustomerApplication } from './applicationTypes'
 import { ApplicationDocumentsPanel } from './ApplicationDocumentsPanel'
+import { PaymentPanel } from './PaymentPanel'
 
 const steps = ['Personal', 'Education & work', 'Family & languages', 'Budget & plans', 'Documents']
 
@@ -122,7 +123,10 @@ export function ApplicationProfileForm() {
             <Field label="Preferred relocation timeline"><Select value={form.preferences.relocationTimeline} onChange={(value) => update('preferences', 'relocationTimeline', value)} disabled={!editable} options={['', 'Within 6 months', '6–12 months', '1–2 years', 'More than 2 years', 'Flexible', 'Unknown']} /></Field>
           </div>
         </>}
-        {step === 4 && <ApplicationDocumentsPanel applicationId={application.id} userId={profile.id} profile={form} editable={editable} />}
+        {step === 4 && <>
+          <ApplicationDocumentsPanel applicationId={application.id} userId={profile.id} profile={form} editable={editable} />
+          <PaymentPanel applicationId={application.id} status={application.status} onPaid={() => setApplication({ ...application, status: 'submitted' })} />
+        </>}
         {error && <p className="form-message is-error" role="alert">{error}</p>}
         {notice && <p className="form-message" role="status">{notice}</p>}
         <div className="profile-form-actions">
