@@ -7,6 +7,7 @@
 - [x] Vercel production deployment reports `READY` at `https://relocation-assessment-platform.vercel.app`.
 - [x] Public checks returned HTTP 200 for `/`, `/login`, and `/update-password`.
 - [x] Production frontend environment contains the Supabase URL and publishable key; no service-role key is used in the browser.
+- [x] The production bundle contains the current Supabase project URL and publishable key; Supabase Auth settings returned HTTP 200.
 - [x] Supabase Auth Site URL points to the production domain; signup confirmation and password reset redirect URLs are allowlisted.
 - [x] Supabase migrations `202612150001` through `202612150006` are recorded on the production project.
 - [ ] Exercise signup, login, password reset, database-backed customer/reviewer/owner flows, and authorization with controlled test accounts.
