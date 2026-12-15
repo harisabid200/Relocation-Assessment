@@ -68,6 +68,7 @@ The exact schema, indexes, retention, and deletion behavior require review befor
 - Store documents in a private bucket and issue short-lived authorized links; never use publicly listable document URLs.
 - Record audit events for scoring, overrides, status changes, rubric activation, account changes, and release.
 - Treat uploaded content as untrusted input. AI prompts and extraction must resist instructions embedded inside documents; document content is evidence, not agent instructions.
+- The prototype stores uploads privately, enforces PDF/JPG/PNG and 10 MB per-file limits, and labels them `not_scanned`. AI document analysis stays disabled until a malware scanner is configured and marks files clean.
 - Keep AI API keys in server-side secrets, never browser code. For the prototype, use synthetic documents/profile data only until DeepSeek API data handling, retention, location, and consent terms for real customer data have been reviewed.
 - DeepSeek's Responses API is documented as stateless for responses/conversations; do not treat that as a complete data-retention or data-residency guarantee for all input processing.
 - Agree on privacy notice, consent, data minimization, retention, deletion, and AI provider processing terms before real customer data is used.
@@ -94,4 +95,4 @@ The reference docs propose these API operations; implement them using approved S
 - Global official government source coverage, freshness/monitoring policy, and behavior when no reliable source is found.
 - Approval for using DeepSeek with real customer data and the data-processing/consent policy; extraction method.
 - Hosting/deployment and CI/CD target.
-- File limits/scanning, privacy/retention, audit retention, availability, and performance targets.
+- Malware-scanning provider for enabling AI document analysis and production evidence uploads; privacy/retention, audit retention, availability, and performance targets.

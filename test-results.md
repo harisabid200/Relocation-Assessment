@@ -22,6 +22,7 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 - [ ] Auth, password reset, role assignment, and server-side authorization denials.
 - [ ] Multi-application customer isolation and draft/edit/resubmit lifecycle.
 - [ ] Private document upload, unsupported-file rejection, and authorized access only.
+- [ ] Upload size/MIME enforcement, profile-relevant checklist, private Storage RLS, signed access, deletion, and the unscanned/AI-analysis gate.
 - [ ] Simulated payment action records a clearly labeled simulated-paid state, unlocks submission, and causes no real charge.
 - [ ] Rubric versioning and score calculation correctness.
 - [ ] Reviewer queue, score override justification, audit trail, request-info, and release gate.
@@ -38,6 +39,6 @@ The supplied `test-results.md` records these scenarios and marks them as passed,
 |---|---|---|---|---|
 | 2026-12-15 | Foundation / Supabase setup | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 60 modules transformed. This is a build check, not a behavioral test. No Supabase project credentials were configured; database migration has not been applied to a live project. |
 | 2026-12-15 | Identity and Access | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 70 modules transformed. No Auth provider, Edge Function, RLS denial, or email flows were exercised against a configured Supabase project. Deno is not installed, so the Edge Function was not independently type-checked. |
-| 2026-12-15 | Customer application profile drafts | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 74 modules transformed after exact age input was added. No Supabase application migration, RLS behavior, live save, or customer isolation was exercised. Document upload policy is still pending owner confirmation. |
+| 2026-12-15 | Customer applications and evidence | `npm run build` (TypeScript project build + Vite production bundle) | Pass | Vite 8.4.3; 76 modules transformed. No Supabase migrations, Storage bucket, RLS behavior, live uploads, or customer isolation were exercised. Files remain visibly unscanned; AI analysis is gated until scanning is configured. |
 
 **Planned synthetic fixture pack:** To be generated after development of the relevant flows. Planned cases: coherent profile/evidence; missing required evidence; conflicting profile and document details. No fixture files have been generated yet.

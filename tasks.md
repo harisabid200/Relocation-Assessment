@@ -1,6 +1,6 @@
 # Tasks and AI-DLC Units
 
-**Status:** Construction units 1 and 2 implementation are complete; unit 3 (customer applications and evidence) is in progress. Profile drafts are implemented; upload policy remains pending owner confirmation.
+**Status:** Construction units 1–3 implementation is complete; unit 4 (simulated payment) is in progress. Supabase migrations and live RLS behavior still need environment verification.
 
 The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–5 person team. Treat the durations and role assignments as planning examples until the team confirms them. Work one small unit at a time; obtain owner validation at the Inception gate and review the outcome of each unit before starting the next.
 
@@ -20,15 +20,16 @@ The supplied `tasks.md` contains a suggested six-week sprint sequence for a 4–
 - [ ] Define accepted official government source types, global coverage/freshness tracking, and behavior for unsupported countries/pathways.
 - [ ] Review DeepSeek data processing/retention/location/consent before any real customer data; use synthetic data until approved.
 - [ ] Confirm hosting/deployment target and document extraction approach.
-- [ ] Confirm file limits/scanning, privacy/retention, and operational targets.
+- [x] Confirm evidence checklist categories, PDF/JPG/PNG formats, and 10 MB per-file limit; uploaded files stay unscanned until a scanner is configured.
+- [ ] Select/configure malware scanner before enabling AI document analysis; confirm privacy/retention and operational targets.
 - [ ] Owner/team review and approve `intent.md`, `specs.md`, and `design.md` before construction.
 
 ## Construction — proposed units (one at a time)
 
 1. [x] **Foundation and Supabase setup:** application shell, environment configuration, initial profile/role migration, local setup instructions. Production build completed; no behavioral tests run.
 2. [x] **Identity and access implementation:** customer signup/login/password reset, owner invitations through an Edge Function, fixed-role provisioning, profile RLS, and role-gated routes. Live Supabase configuration and behavioral/security checks remain pending.
-3. [ ] **Customer applications and evidence:** multi-step draft submission, selected structured profile fields, private uploads, own-application list, status tracking. Multi-application profile drafts and exact age are implemented; document uploads await owner confirmation of file policy.
-4. [ ] **Simulated payment:** fixed-fee action with no provider integration or real charge; label the flow as a demo simulation.
+3. [x] **Customer applications and evidence implementation:** multi-step profile drafts with exact age, profile-relevant private file uploads, own-application list, and status tracking. Supabase migration/RLS verification remains pending.
+4. [ ] **Simulated payment:** fixed PKR 5,000 action with no provider integration or real charge; label the flow as a demo simulation.
 5. [ ] **Rubric and scoring:** owner-managed rubric versions/criteria/thresholds, pinned versions, deterministic score calculation.
 6. [ ] **Reviewer workflow:** queue, detail/evidence access, score review/override reason, request-info and resubmission, report release, audit trail.
 7. [ ] **AI document and pathway agent:** extraction/check findings, official-source pathway search across countries with references/coverage notes, provider adapter, reviewer-visible draft and human approval controls.

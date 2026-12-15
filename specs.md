@@ -53,9 +53,10 @@ Customers need a consistent, explainable assessment of relocation options based 
 
 - **FR-2.1** A customer can create multiple applications, each independently tracked and associated with that customer.
 - **FR-2.2** An application captures exact age in years and other personal details, education and credentials, work history, languages, family/dependants, budget with currency, destination preferences, and relocation timeline. Structured options may use an `unknown` response where appropriate, except exact age.
-- **FR-2.3** The customer can upload supporting documents. The source baseline proposes PDF/JPG/PNG and size limits; exact limits and any scanning service are open decisions.
+- **FR-2.3** The customer can upload only profile-relevant evidence categories: identity, education, work, language, funds, and family/dependants. The customer UI accepts PDF, JPG/JPEG, and PNG files up to 10 MB each in private Storage.
 - **FR-2.4** A customer may edit a `draft` application. Submitted data is locked unless a reviewer requests more information (`info_requested`), at which point the customer may edit and resubmit.
 - **FR-2.5** Customers can view only their own applications, statuses, and released reports.
+- **FR-2.6** Uploaded files are recorded as `not_scanned`. The AI document agent must not read or analyze them until an approved scanner marks them clean; manual assessor access remains controlled by application authorization.
 
 ### FR-3 Simulated payment
 
@@ -113,7 +114,7 @@ in_review --reviewer releases report--> completed
 - **AC-01:** A customer can register, log in, and reset a password; public registration cannot create reviewer or owner roles.
 - **AC-02:** Role-sensitive requests from unauthorized roles are denied server-side.
 - **AC-03:** A customer can create two independent applications and cannot view another customer's application or documents.
-- **AC-04:** A customer can save multiple drafts, enter exact age and other profile data, add supporting documents, and view status updates.
+- **AC-04:** A customer can save multiple drafts, enter exact age and other profile data, add profile-relevant evidence in supported formats up to 10 MB each, and view status updates. Other customers cannot access the application or its files.
 - **AC-05:** The customer sees the fixed fee of PKR 5,000 and a `Pay` button within a clearly labeled demo/simulation flow; clicking it records `simulated_paid` and unlocks submission without charging funds or calling a gateway.
 - **AC-06:** Submitted applications cannot be edited until a reviewer requests information; the customer can edit and resubmit after that request.
 - **AC-07:** An authorized reviewer can choose AI-assisted or manual mode. Manual mode accepts criterion scores, evidence notes, final score, three distinct countries, pathways, and rationales, then generates a report draft.
@@ -129,7 +130,7 @@ in_review --reviewer releases report--> completed
 ## 4. Non-functional requirements
 
 - **NFR-1 Security:** role checks and record ownership are enforced by trusted backend policies/logic; passwords and secrets are not exposed in application logs or repository files.
-- **NFR-2 Documents:** evidence is stored privately; access is limited to authorized users and uses short-lived signed URLs or equivalent controls.
+- **NFR-2 Documents:** evidence is stored privately; access is limited to authorized users and uses short-lived signed URLs or equivalent controls. Uploads remain unscanned and unavailable to AI document analysis until an approved scanner is configured.
 - **NFR-3 Auditability:** score changes, status changes, rubric versions, and report releases record actor, timestamp, and before/after values where relevant.
 - **NFR-4 Performance:** the source target is under two seconds for core dashboard, queue, and detail views under expected v1 load (about hundreds of concurrent users); confirm target and test conditions.
 - **NFR-5 Usability:** responsive desktop and mobile-width web experience.
@@ -140,6 +141,6 @@ in_review --reviewer releases report--> completed
 
 1. How global official-source coverage is represented, monitored, refreshed, and bounded; which official government source types are accepted.
 2. DeepSeek data-processing approval for real customer data (retention, storage location, permitted data, and consent); document extraction method.
-3. File types/size and malware scanning approach.
+3. Select and configure the malware-scanning service before enabling AI document analysis or production evidence uploads.
 4. Retention, deletion, privacy/consent, and audit retention requirements.
 5. Deployment target and runtime/monitoring requirements.

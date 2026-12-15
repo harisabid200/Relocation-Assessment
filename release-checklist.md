@@ -10,6 +10,7 @@
 - [ ] The configured fixed assessment fee is shown as PKR 5,000 and matches the approved amount.
 - [ ] AI provider, model, document processing, data handling, source access, and replacement API boundary are approved.
 - [ ] DeepSeek data processing, retention, storage location, and consent are reviewed before real customer data is sent; prototype data is synthetic until then.
+- [ ] Malware scanning is configured and files are cleared before AI document analysis or production evidence use; prototype uploads are visibly marked unscanned.
 - [ ] Product language makes clear that recommendations are not legal advice or guaranteed outcomes and that the product does not file applications.
 
 ## Application behavior
@@ -25,7 +26,7 @@
 
 - [ ] Supabase Row Level Security and private Storage policies reviewed and verified for each role.
 - [ ] Service-role secrets and AI credentials are held outside source control and browser code.
-- [ ] Document links are private and short-lived; upload types/size and scanning behavior are documented.
+- [ ] Document links are private and short-lived; only relevant PDF/JPG/PNG evidence up to 10 MB per file is accepted.
 - [ ] Audit records cover score changes, status changes, rubric activation, user changes, and report release.
 - [ ] Privacy/consent, retention/deletion, encryption, backup, and data-residency requirements are approved.
 - [ ] UI follows the approved Swiss direction: white surface, Yves Klein Blue accent, and visible grid.

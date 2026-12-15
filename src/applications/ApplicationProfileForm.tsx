@@ -4,8 +4,9 @@ import { useAuth } from '../auth/AuthContext'
 import { WorkspaceHeader } from '../auth/OwnerInvitePage'
 import { getCustomerApplication, saveCustomerApplicationProfile } from './applicationApi'
 import type { ApplicationProfile, CustomerApplication } from './applicationTypes'
+import { ApplicationDocumentsPanel } from './ApplicationDocumentsPanel'
 
-const steps = ['Personal', 'Education & work', 'Family & languages', 'Budget & plans']
+const steps = ['Personal', 'Education & work', 'Family & languages', 'Budget & plans', 'Documents']
 
 export function ApplicationProfileForm() {
   const { applicationId = '' } = useParams()
@@ -65,6 +66,7 @@ export function ApplicationProfileForm() {
   }
 
   if (loading) return <main className="page-grid"><p className="dashboard-state">Loading application…</p></main>
+  if (!profile) return <main className="page-grid"><p className="route-error" role="alert">Your account profile could not be loaded.</p></main>
   if (!application || !form) return <main className="page-grid"><p className="route-error" role="alert">{error || 'Application could not be opened.'}<br /><Link to="/customer">Return to applications</Link></p></main>
   const editable = application.status === 'draft' || application.status === 'info_requested'
 
@@ -120,6 +122,7 @@ export function ApplicationProfileForm() {
             <Field label="Preferred relocation timeline"><Select value={form.preferences.relocationTimeline} onChange={(value) => update('preferences', 'relocationTimeline', value)} disabled={!editable} options={['', 'Within 6 months', '6–12 months', '1–2 years', 'More than 2 years', 'Flexible', 'Unknown']} /></Field>
           </div>
         </>}
+        {step === 4 && <ApplicationDocumentsPanel applicationId={application.id} userId={profile.id} profile={form} editable={editable} />}
         {error && <p className="form-message is-error" role="alert">{error}</p>}
         {notice && <p className="form-message" role="status">{notice}</p>}
         <div className="profile-form-actions">
