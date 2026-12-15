@@ -7,7 +7,7 @@
 - [ ] BRD, FRD, acceptance criteria, and Supabase design reviewed and approved.
 - [ ] Global country/pathway search coverage, accepted official government source types, and freshness behavior are documented; unknown coverage is not presented as ineligibility.
 - [ ] Fixed-fee payment simulation makes no real charge and is accurately presented as a simulation; it is not represented as gateway-confirmed or actual revenue.
-- [ ] The configured fixed assessment fee is shown in PKR and matches the approved amount.
+- [ ] The configured fixed assessment fee is shown as PKR 5,000 and matches the approved amount.
 - [ ] AI provider, model, document processing, data handling, source access, and replacement API boundary are approved.
 - [ ] DeepSeek data processing, retention, storage location, and consent are reviewed before real customer data is sent; prototype data is synthetic until then.
 - [ ] Product language makes clear that recommendations are not legal advice or guaranteed outcomes and that the product does not file applications.

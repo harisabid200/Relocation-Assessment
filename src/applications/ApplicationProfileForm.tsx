@@ -84,7 +84,7 @@ export function ApplicationProfileForm() {
         {step === 0 && <>
           <div className="form-section-label"><span>01 / PERSONAL INFORMATION</span><span>Choose “Unknown” if you’re unsure.</span></div>
           <div className="form-fields">
-            <Field label="Age range"><Select value={form.personal.ageRange} onChange={(value) => update('personal', 'ageRange', value)} disabled={!editable} options={['', 'Under 18', '18–24', '25–34', '35–44', '45–54', '55+', 'Unknown']} /></Field>
+            <Field label="Exact age (years)"><Input type="number" min="0" step="1" value={form.personal.age} onChange={(value) => update('personal', 'age', value)} disabled={!editable} placeholder="Enter age in years" /></Field>
             <Field label="Current country"><Input value={form.personal.currentCountry} onChange={(value) => update('personal', 'currentCountry', value)} disabled={!editable} placeholder="Country where you live now" /></Field>
             <Field label="Citizenship(s)" wide><Input value={form.personal.citizenships} onChange={(value) => update('personal', 'citizenships', value)} disabled={!editable} placeholder="List all relevant citizenships" /></Field>
           </div>

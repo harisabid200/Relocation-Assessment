@@ -1,6 +1,6 @@
 export type ApplicationProfile = {
   personal: {
-    ageRange: string
+    age: string
     citizenships: string
     currentCountry: string
   }
@@ -43,7 +43,7 @@ export type CustomerApplication = {
 }
 
 export const emptyApplicationProfile: ApplicationProfile = {
-  personal: { ageRange: '', citizenships: '', currentCountry: '' },
+  personal: { age: '', citizenships: '', currentCountry: '' },
   education: { highestLevel: '', fieldOfStudy: '', qualificationCountry: '', completionYear: '' },
   work: { occupation: '', experienceRange: '', employmentStatus: '' },
   languages: '',

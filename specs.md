@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS)
 
-**Status:** Inception draft. The downloaded project Markdown provides the detailed requirements baseline. Owner decisions recorded: all-country pathway discovery with official sources for customer-facing recommendations, three distinct destination countries, fixed-fee simulated payment in PKR, AI-assisted and manual assessment modes, React + TypeScript, Swiss white/deep-blue visual direction, DeepSeek for the prototype behind a replaceable adapter, and GitHub repository `harisabid200/Relocation-Assessment`. AI data handling, payment amount, and deployment remain open. The separate source SRS document is present in the reference folder but has not been independently reviewed here.
+**Status:** Inception draft. The downloaded project Markdown provides the detailed requirements baseline. Owner decisions recorded: all-country pathway discovery with official sources for customer-facing recommendations, three distinct destination countries, fixed-fee simulated payment of PKR 5,000, AI-assisted and manual assessment modes, React + TypeScript, Swiss white/deep-blue visual direction, DeepSeek for the prototype behind a replaceable adapter, and GitHub repository `harisabid200/Relocation-Assessment`. AI data handling and deployment remain open. The separate source SRS document is present in the reference folder but has not been independently reviewed here.
 
 ## 1. Business Requirements Document (BRD)
 
@@ -37,7 +37,7 @@ Customers need a consistent, explainable assessment of relocation options based 
 
 **Out of scope:** filing immigration/visa paperwork, government system integrations, legal advice or guaranteed outcomes, real payment processing, and native mobile apps.
 
-**Constraints:** Supabase is the specified backend. React + TypeScript is selected for the frontend. The Swiss visual anchor uses a white surface, deep-blue accent, and visible grid. Payment is a fixed-fee simulation in PKR with no real gateway; fee amount remains open. DeepSeek is the prototype AI provider behind a replaceable API adapter. Do not send real customer documents or sensitive profile data to an AI provider until data processing, retention, location, and consent have been reviewed. Global country scope does not imply complete or current data for every country; customer-facing recommendations use official government sources and must show unsupported/uncertain coverage. AI output is assistive; no AI-only score or report may be released.
+**Constraints:** Supabase is the specified backend. React + TypeScript is selected for the frontend. The Swiss visual anchor uses a white surface, deep-blue accent, and visible grid. Payment is a PKR 5,000 fixed-fee simulation with no real gateway. DeepSeek is the prototype AI provider behind a replaceable API adapter. Do not send real customer documents or sensitive profile data to an AI provider until data processing, retention, location, and consent have been reviewed. Global country scope does not imply complete or current data for every country; customer-facing recommendations use official government sources and must show unsupported/uncertain coverage. AI output is assistive; no AI-only score or report may be released.
 
 ## 2. Functional Requirements Document (FRD)
 
@@ -52,14 +52,14 @@ Customers need a consistent, explainable assessment of relocation options based 
 ### FR-2 Customer applications and documents
 
 - **FR-2.1** A customer can create multiple applications, each independently tracked and associated with that customer.
-- **FR-2.2** An application captures age/personal details, education and credentials, work history, languages, family/dependants, budget with currency, destination preferences, and relocation timeline. The UI may use structured options with an `unknown` response where appropriate.
+- **FR-2.2** An application captures exact age in years and other personal details, education and credentials, work history, languages, family/dependants, budget with currency, destination preferences, and relocation timeline. Structured options may use an `unknown` response where appropriate, except exact age.
 - **FR-2.3** The customer can upload supporting documents. The source baseline proposes PDF/JPG/PNG and size limits; exact limits and any scanning service are open decisions.
 - **FR-2.4** A customer may edit a `draft` application. Submitted data is locked unless a reviewer requests more information (`info_requested`), at which point the customer may edit and resubmit.
 - **FR-2.5** Customers can view only their own applications, statuses, and released reports.
 
 ### FR-3 Simulated payment
 
-- **FR-3.1** A customer can choose the `Pay` action for an application at a fixed configured fee displayed in PKR within a clearly labeled demo/simulation flow; the simulation records payment completion without contacting a payment gateway. The fee amount remains open.
+- **FR-3.1** A customer can choose the `Pay` action for an application at the fixed fee of PKR 5,000 within a clearly labeled demo/simulation flow; the simulation records payment completion without contacting a payment gateway.
 - **FR-3.2** Simulated payment confirmation transitions the application from `draft` to `submitted`.
 - **FR-3.3** The customer flow uses a `Pay` button inside a clearly labeled demo/simulation flow. It must not imply that a real transaction or gateway confirmation occurred; it does not need the phrase "you will not be charged."
 - **FR-3.4** A future real gateway is outside the current implementation scope.
@@ -113,8 +113,8 @@ in_review --reviewer releases report--> completed
 - **AC-01:** A customer can register, log in, and reset a password; public registration cannot create reviewer or owner roles.
 - **AC-02:** Role-sensitive requests from unauthorized roles are denied server-side.
 - **AC-03:** A customer can create two independent applications and cannot view another customer's application or documents.
-- **AC-04:** A customer can save a draft, add profile data and supporting documents, and view status updates.
-- **AC-05:** The customer sees the fixed fee and a `Pay` button within a clearly labeled demo/simulation flow; clicking it records `simulated_paid` and unlocks submission without charging funds or calling a gateway.
+- **AC-04:** A customer can save multiple drafts, enter exact age and other profile data, add supporting documents, and view status updates.
+- **AC-05:** The customer sees the fixed fee of PKR 5,000 and a `Pay` button within a clearly labeled demo/simulation flow; clicking it records `simulated_paid` and unlocks submission without charging funds or calling a gateway.
 - **AC-06:** Submitted applications cannot be edited until a reviewer requests information; the customer can edit and resubmit after that request.
 - **AC-07:** An authorized reviewer can choose AI-assisted or manual mode. Manual mode accepts criterion scores, evidence notes, final score, three distinct countries, pathways, and rationales, then generates a report draft.
 - **AC-08:** A score override without justification is rejected; an override with justification records actor, timestamp, and before/after values.
@@ -140,7 +140,6 @@ in_review --reviewer releases report--> completed
 
 1. How global official-source coverage is represented, monitored, refreshed, and bounded; which official government source types are accepted.
 2. DeepSeek data-processing approval for real customer data (retention, storage location, permitted data, and consent); document extraction method.
-3. Fixed simulated fee amount in PKR.
-4. File size/types and malware scanning approach.
-5. Retention, deletion, privacy/consent, and audit retention requirements.
-6. Deployment target and runtime/monitoring requirements.
+3. File types/size and malware scanning approach.
+4. Retention, deletion, privacy/consent, and audit retention requirements.
+5. Deployment target and runtime/monitoring requirements.
